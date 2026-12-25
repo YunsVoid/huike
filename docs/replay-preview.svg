@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+  <title id="title">回刻 · 操作示意</title>
+  <desc id="desc">提前开始回录，精彩过后用悬浮球保存，在回放库查看或导出。</desc>
+  <defs>
+    <linearGradient id="sky" x2="0.8" y2="1"><stop stop-color="#434071"/><stop offset="1" stop-color="#996d93"/></linearGradient>
+  </defs>
+  <rect width="900" height="340" rx="24" fill="#201d30"/>
+  <g font-family="system-ui, sans-serif" fill="#f7f2ff">
+    <text x="30" y="42" font-size="24" font-weight="bold">回刻 · 操作示意</text>
+    <g fill="#322e46" stroke="#59516d"><rect x="30" y="68" width="260" height="232" rx="18"/><rect x="320" y="68" width="260" height="232" rx="18"/><rect x="610" y="68" width="260" height="232" rx="18"/></g>
+    <g font-size="19" font-weight="bold"><text x="50" y="106">01　开局前</text><text x="340" y="106">02　精彩过后</text><text x="630" y="106">03　打完回看</text></g>
+    <text x="50" y="156" font-size="22">回刻</text><text x="50" y="185" fill="#d5cbdf">选好时长、画质和音源</text>
+    <rect x="50" y="214" width="220" height="48" rx="24" fill="#cfc0fa"/><text x="160" y="244" text-anchor="middle" fill="#282037" font-size="18">开始回录</text>
+    <rect x="340" y="132" width="220" height="96" rx="12" fill="url(#sky)"/><path d="m347 219 62-59 35 33 32-27 56 53z" fill="#494260"/>
+    <circle cx="537" cy="178" r="17" fill="#e6dafa"/><path d="M545 176a8 8 0 1 1-10-6m0-4-4 5 6 2" fill="none" stroke="#655384" stroke-width="2.5"/>
+    <text x="340" y="259">点悬浮球，保存刚才的画面</text>
+    <text x="630" y="154" font-size="22">回放库</text>
+    <rect x="630" y="175" width="220" height="48" rx="9" fill="#494258"/><path d="m648 187 17 12-17 12z" fill="#cfc0fa"/><text x="680" y="205">刚保存的片段</text>
+    <text x="630" y="259">点开播放，或导出到相册</text>
+  </g>
+</svg>

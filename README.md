@@ -1,5 +1,6 @@
 <p align="center"><img src="app/res/drawable-nodpi/ic_launcher.jpg" width="112" alt="回刻应用图标"></p>
 <h1 align="center">回刻 · Huike</h1>
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 <p align="center"><b>回看刚才，留下那一刻。</b></p>
 <p align="center">
   <a href="https://github.com/YunsVoid/huike/releases/latest"><img alt="最新发布" src="https://img.shields.io/github/v/release/YunsVoid/huike?label=下载&color=8267ba"></a>
@@ -20,6 +21,8 @@
 
 ## 应用内导览
 
+![回刻操作示意：在首页开始回录，在游戏中用悬浮球保存，最后在回放库查看片段](docs/replay-preview.svg)
+
 - **首页和录制设置**：在「录制设置」里选好回录时长、分辨率、帧率和音源，再回首页点「开始回录」。看到「回录中」就可以切回游戏。
 - **游戏中的悬浮球**：按自己设定的单击或双击手势保存回放。只想留最后一波团战？长按悬浮球，点短片按钮即可另存最近 60 秒，不会打断回录。短片时长可调；刚开启回录时，只能保存已经缓存的画面。
 - **回放库**：打完后打开回放库，点开片段回看。想用手机相册剪辑或分享时，可以选中多个片段一起导出；成功导出的片段会从回放库移到系统相册。
@@ -35,7 +38,7 @@
 
 ## 快速上手
 
-1. 从 [GitHub Releases](https://github.com/YunsVoid/huike/releases/latest) 下载签名 APK。
+1. 从 [GitHub Releases](https://github.com/YunsVoid/huike/releases/latest) 下载并安装 APK。
 2. 打开「录制设置」，选择时长、画质和音源。开始回录时，确认 Android 的屏幕捕获提示。
 3. 如需在游戏中操作悬浮球，允许应用显示在其他应用上层。使用麦克风时还需授权录音。
 4. 切回游戏，等画面进入缓存后点击悬浮球保存。首次使用建议先录一小段，检查声音和画面。
