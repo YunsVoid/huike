@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "id": "huike-1.1.1",
+  "id": "huike-1.1.0",
   "title": "游戏回录现已更名为回刻",
   "content": "欢迎使用回刻！今后的版本和公告都在 GitHub 的 YunsVoid/huike 仓库发布。\n交流群：149027355",
   "level": "info",
@@ -9,7 +9,7 @@
   "startAt": "2026-12-26T00:00:00+08:00",
   "endAt": "2099-12-31T23:59:59+08:00",
   "minVersionCode": 7,
-  "maxVersionCode": 12,
+  "maxVersionCode": 11,
   "showMode": "once",
   "force": false
 }

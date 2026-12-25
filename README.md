@@ -24,7 +24,7 @@
 3. 如需在游戏中操作悬浮球，允许应用显示在其他应用上层。使用麦克风时还需授权录音。
 4. 切回游戏，等画面进入缓存后点击悬浮球保存。首次使用建议先录一小段，检查声音和画面。
 
-## 1.1.1 更新 · 2026-12-26
+## 1.1.0 更新 · 2026-12-26
 
 从本版起，应用优先读取本仓库的 [公告](announcement.json) 和 [版本信息](version.json)。旧版用户升级后即可切换到新地址。此前的版本保留在[历史下载页](https://github.com/YunsVoid/game-replay-updates/releases)。
 
@@ -32,7 +32,7 @@
 
 ## 本地构建
 
-本仓库提供 1.1.1 修改版的 Apktool 工程。使用 Java 21 和 [Apktool 3.0.3](https://github.com/iBotPeaches/Apktool/releases/tag/v3.0.3)，在仓库根目录运行：
+本仓库提供 1.1.0 修改版的 Apktool 工程。使用 Java 21 和 [Apktool 3.0.3](https://github.com/iBotPeaches/Apktool/releases/tag/v3.0.3)，在仓库根目录运行：
 
 ```sh
 java -jar apktool_3.0.3.jar b app -o huike-unsigned.apk
