@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="true">
+  <item android:drawable="@drawable/xl_peek_right_000" android:duration="140" />
+  <item android:drawable="@drawable/xl_peek_right_001" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_002" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_003" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_004" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_005" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_006" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_007" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_008" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_009" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_010" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_011" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_012" android:duration="280" />
+  <item android:drawable="@drawable/xl_peek_right_013" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_014" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_015" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_016" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_017" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_018" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_019" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_020" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_021" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_022" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_023" android:duration="70" />
+  <item android:drawable="@drawable/xl_peek_right_024" android:duration="140" />
+</animation-list>

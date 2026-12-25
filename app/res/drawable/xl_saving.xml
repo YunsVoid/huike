@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="false">
+  <item android:drawable="@drawable/xl_saving_000" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_001" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_002" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_003" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_004" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_005" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_006" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_007" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_008" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_009" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_010" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_011" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_012" android:duration="90" />
+  <item android:drawable="@drawable/xl_saving_013" android:duration="160" />
+  <item android:drawable="@drawable/xl_saving_014" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_015" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_016" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_017" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_018" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_019" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_020" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_021" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_022" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_023" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_024" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_025" android:duration="80" />
+  <item android:drawable="@drawable/xl_saving_026" android:duration="90" />
+  <item android:drawable="@drawable/xl_saving_027" android:duration="160" />
+</animation-list>

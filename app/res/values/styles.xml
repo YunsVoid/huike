@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#242031</item>
+        <item name="android:windowAnimationStyle">@style/AppWindowAnim</item>
+        <item name="android:colorPrimary">#242031</item>
+        <item name="android:colorPrimaryDark">#242031</item>
+        <item name="android:colorAccent">#ffb8d7</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:navigationBarColor">#00000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="AppWindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:activityOpenExitAnimation">@android:anim/fade_out</item>
+        <item name="android:activityCloseEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:activityCloseExitAnimation">@android:anim/fade_out</item>
+    </style>
+    <style name="PageTheme" parent="@style/AppTheme">
+        <item name="android:windowAnimationStyle">@style/PageWindowAnim</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+    <style name="PageWindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/page_window_static</item>
+        <item name="android:activityOpenExitAnimation">@anim/page_window_static</item>
+        <item name="android:activityCloseEnterAnimation">@anim/page_window_static</item>
+        <item name="android:activityCloseExitAnimation">@anim/page_window_static</item>
+    </style>
+</resources>

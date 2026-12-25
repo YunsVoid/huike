@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="true">
+  <item android:drawable="@drawable/xl_yawn_000" android:duration="90" />
+  <item android:drawable="@drawable/xl_yawn_001" android:duration="160" />
+  <item android:drawable="@drawable/xl_yawn_002" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_003" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_004" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_005" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_006" android:duration="160" />
+  <item android:drawable="@drawable/xl_yawn_007" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_008" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_009" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_010" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_011" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_012" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_013" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_014" android:duration="160" />
+  <item android:drawable="@drawable/xl_yawn_015" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_016" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_017" android:duration="80" />
+  <item android:drawable="@drawable/xl_yawn_018" android:duration="90" />
+  <item android:drawable="@drawable/xl_yawn_019" android:duration="160" />
+</animation-list>

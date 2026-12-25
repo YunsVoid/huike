@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="drawable" name="qr_alipay" format="string">res/drawable-nodpi-v4/qr_alipay.jpg</item>
+    <item type="drawable" name="qr_wechat" format="string">res/drawable-nodpi-v4/qr_wechat.jpg</item>
+</resources>

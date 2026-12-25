@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="34" android:compileSdkVersionCodename="14" package="com.yshuilu.xy" platformBuildVersionCode="34" platformBuildVersionName="14">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+    </queries>
+    <application android:icon="@drawable/ic_launcher" android:label="@string/app_name" android:largeHeap="true" android:theme="@style/AppTheme">
+        <activity android:exported="true" android:label="@string/app_name" android:name="com.ache.replay.SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="true" android:label="@string/app_name" android:name="com.ache.replay.MainActivity"/>
+        <activity android:exported="false" android:label="录制设置" android:name="com.ache.replay.RecSettingsActivity" android:theme="@style/PageTheme" android:enableOnBackInvokedCallback="false"/>
+        <activity android:exported="false" android:label="设置" android:name="com.ache.replay.SettingsActivity" android:theme="@style/PageTheme" android:enableOnBackInvokedCallback="false"/>
+        <activity android:exported="false" android:label="录制库" android:name="com.ache.replay.GalleryActivity" android:theme="@style/PageTheme" android:enableOnBackInvokedCallback="false"/>
+        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize" android:exported="false" android:label="播放片段" android:name="com.ache.replay.PlayerActivity"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:label="自动录制" android:name="com.ache.replay.AutoRecordActivity" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <receiver android:enabled="true" android:exported="true" android:name="com.ache.replay.BootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
+        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.ache.replay.GameWatchService">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Detect game launch and remind user to start screen replay"/>
+        </service>
+        <service android:exported="false" android:foregroundServiceType="mediaProjection" android:name="com.ache.replay.ReplayService"/>
+        <activity android:exported="false" android:label="游戏识别" android:name="com.ache.replay.GameTagActivity" android:theme="@style/PageTheme" android:enableOnBackInvokedCallback="false"/>
+    </application>
+    <uses-permission android:name="android.permission.INTERNET"/>
+</manifest>
