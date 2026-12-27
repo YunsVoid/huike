@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
+.method public final run()V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda19;->f$0:Lcom/ache/replay/PlayerActivity;
 
-    invoke-virtual {v0, p1}, Lcom/ache/replay/PlayerActivity;->lambda$onCreate$6$com-ache-replay-PlayerActivity(Landroid/view/View;)V
+    invoke-virtual {v0}, Lcom/ache/replay/PlayerActivity;->lambda$onCreate$3$com-ache-replay-PlayerActivity()V
 
     return-void
 .end method

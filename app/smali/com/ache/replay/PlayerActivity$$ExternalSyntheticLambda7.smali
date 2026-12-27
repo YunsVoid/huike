@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnTouchListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+.method public final run()V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda7;->f$0:Lcom/ache/replay/PlayerActivity;
 
-    invoke-virtual {v0, p1, p2}, Lcom/ache/replay/PlayerActivity;->lambda$setupGestures$17$com-ache-replay-PlayerActivity(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    invoke-virtual {v0}, Lcom/ache/replay/PlayerActivity;->lambda$new$21$com-ache-replay-PlayerActivity()V
 
-    move-result p1
-
-    return p1
+    return-void
 .end method

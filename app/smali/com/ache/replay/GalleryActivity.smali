@@ -2939,9 +2939,30 @@
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
     .line 534
-    invoke-virtual {p0, v0}, Lcom/ache/replay/GalleryActivity;->startActivity(Landroid/content/Intent;)V
+    const/16 v1, 0x72
+
+    invoke-virtual {p0, v0, v1}, Lcom/ache/replay/GalleryActivity;->startActivityForResult(Landroid/content/Intent;I)V
 
     .line 535
+    return-void
+.end method
+
+.method protected onActivityResult(IILandroid/content/Intent;)V
+    .locals 1
+
+    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
+
+    const/16 v0, 0x72
+
+    if-ne p1, v0, :done
+
+    const/4 v0, -0x1
+
+    if-ne p2, v0, :done
+
+    invoke-virtual {p0}, Lcom/ache/replay/GalleryActivity;->refresh()V
+
+    :done
     return-void
 .end method
 

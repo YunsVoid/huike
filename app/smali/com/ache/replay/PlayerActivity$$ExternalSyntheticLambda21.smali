@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/widget/AdapterView$OnItemClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,21 +24,13 @@
 
 
 # virtual methods
-.method public final onItemClick(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 6
+.method public final run()V
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda21;->f$0:Lcom/ache/replay/PlayerActivity;
 
-    move-object v1, p1
-
-    move-object v2, p2
-
-    move v3, p3
-
-    move-wide v4, p4
-
-    invoke-virtual/range {v0 .. v5}, Lcom/ache/replay/PlayerActivity;->lambda$clips$21$com-ache-replay-PlayerActivity(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
+    invoke-virtual {v0}, Lcom/ache/replay/PlayerActivity;->lambda$onCreate$4$com-ache-replay-PlayerActivity()V
 
     return-void
 .end method

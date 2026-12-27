@@ -3,28 +3,34 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/io/FileFilter;
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic f$0:Lcom/ache/replay/PlayerActivity;
 
 
 # direct methods
-.method public synthetic constructor <init>()V
+.method public synthetic constructor <init>(Lcom/ache/replay/PlayerActivity;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda22;->f$0:Lcom/ache/replay/PlayerActivity;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final accept(Ljava/io/File;)Z
-    .locals 0
+.method public final run()V
+    .locals 1
 
     .line 0
-    invoke-static {p1}, Lcom/ache/replay/PlayerActivity;->lambda$onCreate$8(Ljava/io/File;)Z
+    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda22;->f$0:Lcom/ache/replay/PlayerActivity;
 
-    move-result p1
+    invoke-virtual {v0}, Lcom/ache/replay/PlayerActivity;->lambda$onCreate$5$com-ache-replay-PlayerActivity()V
 
-    return p1
+    return-void
 .end method

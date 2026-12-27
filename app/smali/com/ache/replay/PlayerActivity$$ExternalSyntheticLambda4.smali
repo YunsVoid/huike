@@ -3,21 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/media/MediaPlayer$OnErrorListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/ache/replay/PlayerActivity;
 
-.field public final synthetic f$1:Ljava/io/File;
-
-.field public final synthetic f$2:I
-
-.field public final synthetic f$3:I
+.field public final synthetic f$1:I
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/ache/replay/PlayerActivity;Ljava/io/File;II)V
+.method public synthetic constructor <init>(Lcom/ache/replay/PlayerActivity;I)V
     .locals 0
 
     .line 0
@@ -25,30 +21,24 @@
 
     iput-object p1, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda4;->f$0:Lcom/ache/replay/PlayerActivity;
 
-    iput-object p2, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda4;->f$1:Ljava/io/File;
-
-    iput p3, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda4;->f$2:I
-
-    iput p4, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda4;->f$3:I
+    iput p2, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda4;->f$1:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 4
+.method public final onError(Landroid/media/MediaPlayer;II)Z
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda4;->f$0:Lcom/ache/replay/PlayerActivity;
 
-    iget-object v1, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda4;->f$1:Ljava/io/File;
+    iget v1, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda4;->f$1:I
 
-    iget v2, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda4;->f$2:I
+    invoke-virtual {v0, v1, p1, p2, p3}, Lcom/ache/replay/PlayerActivity;->lambda$load$19$com-ache-replay-PlayerActivity(ILandroid/media/MediaPlayer;II)Z
 
-    iget v3, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda4;->f$3:I
+    move-result p1
 
-    invoke-virtual {v0, v1, v2, v3}, Lcom/ache/replay/PlayerActivity;->lambda$decodePreview$19$com-ache-replay-PlayerActivity(Ljava/io/File;II)V
-
-    return-void
+    return p1
 .end method

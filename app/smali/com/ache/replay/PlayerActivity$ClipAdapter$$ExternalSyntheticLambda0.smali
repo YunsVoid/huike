@@ -3,19 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/ache/replay/PlayerActivity$ClipAdapter;
 
-.field public final synthetic f$1:Ljava/io/File;
-
-.field public final synthetic f$2:Landroid/view/ViewGroup;
+.field public final synthetic f$1:I
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/ache/replay/PlayerActivity$ClipAdapter;Ljava/io/File;Landroid/view/ViewGroup;)V
+.method public synthetic constructor <init>(Lcom/ache/replay/PlayerActivity$ClipAdapter;I)V
     .locals 0
 
     .line 0
@@ -23,26 +21,22 @@
 
     iput-object p1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;->f$0:Lcom/ache/replay/PlayerActivity$ClipAdapter;
 
-    iput-object p2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;->f$1:Ljava/io/File;
-
-    iput-object p3, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;->f$2:Landroid/view/ViewGroup;
+    iput p2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;->f$1:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 3
+.method public final onClick(Landroid/view/View;)V
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;->f$0:Lcom/ache/replay/PlayerActivity$ClipAdapter;
 
-    iget-object v1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;->f$1:Ljava/io/File;
+    iget v1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;->f$1:I
 
-    iget-object v2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;->f$2:Landroid/view/ViewGroup;
-
-    invoke-virtual {v0, v1, v2}, Lcom/ache/replay/PlayerActivity$ClipAdapter;->lambda$getView$1$com-ache-replay-PlayerActivity$ClipAdapter(Ljava/io/File;Landroid/view/ViewGroup;)V
+    invoke-virtual {v0, v1, p1}, Lcom/ache/replay/PlayerActivity$ClipAdapter;->lambda$bindCard$0$com-ache-replay-PlayerActivity$ClipAdapter(ILandroid/view/View;)V
 
     return-void
 .end method

@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda6;->f$0:Lcom/ache/replay/PlayerActivity;
 
-    invoke-virtual {v0}, Lcom/ache/replay/PlayerActivity;->lambda$new$16$com-ache-replay-PlayerActivity()V
+    invoke-virtual {v0}, Lcom/ache/replay/PlayerActivity;->lambda$new$20$com-ache-replay-PlayerActivity()V
 
     return-void
 .end method

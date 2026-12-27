@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnLayoutChangeListener;
+.implements Landroid/view/View$OnTouchListener;
 
 
 # instance fields
@@ -24,33 +24,15 @@
 
 
 # virtual methods
-.method public final onLayoutChange(Landroid/view/View;IIIIIIII)V
-    .locals 11
+.method public final onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .locals 1
 
     .line 0
-    move-object v0, p0
+    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda9;->f$0:Lcom/ache/replay/PlayerActivity;
 
-    iget-object v1, v0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda9;->f$0:Lcom/ache/replay/PlayerActivity;
+    invoke-virtual {v0, p1, p2}, Lcom/ache/replay/PlayerActivity;->lambda$setupGestures$22$com-ache-replay-PlayerActivity(Landroid/view/View;Landroid/view/MotionEvent;)Z
 
-    move-object v2, p1
+    move-result p1
 
-    move v3, p2
-
-    move v4, p3
-
-    move v5, p4
-
-    move/from16 v6, p5
-
-    move/from16 v7, p6
-
-    move/from16 v8, p7
-
-    move/from16 v9, p8
-
-    move/from16 v10, p9
-
-    invoke-virtual/range {v1 .. v10}, Lcom/ache/replay/PlayerActivity;->lambda$onCreate$7$com-ache-replay-PlayerActivity(Landroid/view/View;IIIIIIII)V
-
-    return-void
+    return p1
 .end method

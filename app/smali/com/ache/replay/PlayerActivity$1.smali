@@ -1,14 +1,11 @@
 .class Lcom/ache/replay/PlayerActivity$1;
-.super Ljava/lang/Object;
+.super Landroid/widget/SeekBar;
 .source "PlayerActivity.java"
-
-# interfaces
-.implements Ljava/lang/Runnable;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lcom/ache/replay/PlayerActivity;
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/ache/replay/PlayerActivity;->onCreate(Landroid/os/Bundle;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -22,79 +19,65 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/ache/replay/PlayerActivity;)V
+.method constructor <init>(Lcom/ache/replay/PlayerActivity;Landroid/content/Context;)V
     .locals 0
 
-    .line 132
+    .line 112
     iput-object p1, p0, Lcom/ache/replay/PlayerActivity$1;->this$0:Lcom/ache/replay/PlayerActivity;
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0, p2}, Landroid/widget/SeekBar;-><init>(Landroid/content/Context;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public run()V
-    .locals 3
+.method public onTouchEvent(Landroid/view/MotionEvent;)Z
+    .locals 4
 
-    .line 132
+    .line 114
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$1;->this$0:Lcom/ache/replay/PlayerActivity;
 
-    iget-boolean v0, v0, Lcom/ache/replay/PlayerActivity;->foreground:Z
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
-    if-eqz v0, :cond_1
+    move-result v1
 
-    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$1;->this$0:Lcom/ache/replay/PlayerActivity;
+    const/4 v2, 0x3
 
-    iget-boolean v0, v0, Lcom/ache/replay/PlayerActivity;->drag:Z
+    const/4 v3, 0x0
 
-    if-nez v0, :cond_1
+    if-ne v1, v2, :cond_0
 
-    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$1;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    iget-object v0, v0, Lcom/ache/replay/PlayerActivity;->player:Landroid/media/MediaPlayer;
-
-    if-eqz v0, :cond_1
-
-    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$1;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    iget-boolean v0, v0, Lcom/ache/replay/PlayerActivity;->running:Z
-
-    if-eqz v0, :cond_1
-
-    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$1;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    iget-object v0, v0, Lcom/ache/replay/PlayerActivity;->controls:Landroid/widget/FrameLayout;
-
-    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
-
-    move-result v0
-
-    if-eqz v0, :cond_0
+    const/4 v1, 0x1
 
     goto :goto_0
 
     :cond_0
-    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$1;->this$0:Lcom/ache/replay/PlayerActivity;
+    move v1, v3
 
-    iget-object v1, p0, Lcom/ache/replay/PlayerActivity$1;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    invoke-virtual {v1}, Lcom/ache/replay/PlayerActivity;->now()I
-
-    move-result v1
-
-    invoke-virtual {v0, v1}, Lcom/ache/replay/PlayerActivity;->progress(I)V
-
-    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$1;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    iget-object v0, v0, Lcom/ache/replay/PlayerActivity;->ui:Landroid/os/Handler;
-
-    const-wide/16 v1, 0x12c
-
-    invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-
-    :cond_1
     :goto_0
-    return-void
+    iput-boolean v1, v0, Lcom/ache/replay/PlayerActivity;->cancellingSeek:Z
+
+    .line 115
+    :try_start_0
+    invoke-super {p0, p1}, Landroid/widget/SeekBar;->onTouchEvent(Landroid/view/MotionEvent;)Z
+
+    move-result p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$1;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    iput-boolean v3, v0, Lcom/ache/replay/PlayerActivity;->cancellingSeek:Z
+
+    return p1
+
+    :catchall_0
+    move-exception p1
+
+    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$1;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    iput-boolean v3, v0, Lcom/ache/replay/PlayerActivity;->cancellingSeek:Z
+
+    throw p1
 .end method

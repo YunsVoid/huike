@@ -9,11 +9,9 @@
 # instance fields
 .field public final synthetic f$0:Lcom/ache/replay/PlayerActivity;
 
-.field public final synthetic f$1:Ljava/io/File;
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/ache/replay/PlayerActivity;Ljava/io/File;)V
+.method public synthetic constructor <init>(Lcom/ache/replay/PlayerActivity;)V
     .locals 0
 
     .line 0
@@ -21,22 +19,18 @@
 
     iput-object p1, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda10;->f$0:Lcom/ache/replay/PlayerActivity;
 
-    iput-object p2, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda10;->f$1:Ljava/io/File;
-
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .locals 2
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda10;->f$0:Lcom/ache/replay/PlayerActivity;
 
-    iget-object v1, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda10;->f$1:Ljava/io/File;
-
-    invoke-virtual {v0, v1}, Lcom/ache/replay/PlayerActivity;->lambda$onCreate$11$com-ache-replay-PlayerActivity(Ljava/io/File;)V
+    invoke-virtual {v0}, Lcom/ache/replay/PlayerActivity;->onBackPressed()V
 
     return-void
 .end method

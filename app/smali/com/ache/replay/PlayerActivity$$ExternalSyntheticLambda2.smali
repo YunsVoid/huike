@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/media/MediaPlayer$OnCompletionListener;
+.implements Landroid/media/MediaPlayer$OnPreparedListener;
 
 
 # instance fields
@@ -28,7 +28,7 @@
 
 
 # virtual methods
-.method public final onCompletion(Landroid/media/MediaPlayer;)V
+.method public final onPrepared(Landroid/media/MediaPlayer;)V
     .locals 2
 
     .line 0
@@ -36,7 +36,7 @@
 
     iget v1, p0, Lcom/ache/replay/PlayerActivity$$ExternalSyntheticLambda2;->f$1:I
 
-    invoke-virtual {v0, v1, p1}, Lcom/ache/replay/PlayerActivity;->lambda$load$13$com-ache-replay-PlayerActivity(ILandroid/media/MediaPlayer;)V
+    invoke-virtual {v0, v1, p1}, Lcom/ache/replay/PlayerActivity;->lambda$load$17$com-ache-replay-PlayerActivity(ILandroid/media/MediaPlayer;)V
 
     return-void
 .end method

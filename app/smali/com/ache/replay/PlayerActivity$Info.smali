@@ -17,8 +17,6 @@
 # instance fields
 .field cover:Landroid/graphics/Bitmap;
 
-.field details:Ljava/lang/String;
-
 .field duration:Ljava/lang/String;
 
 
@@ -26,14 +24,12 @@
 .method constructor <init>()V
     .locals 1
 
-    .line 224
+    .line 465
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     const-string v0, ""
 
     iput-object v0, p0, Lcom/ache/replay/PlayerActivity$Info;->duration:Ljava/lang/String;
-
-    iput-object v0, p0, Lcom/ache/replay/PlayerActivity$Info;->details:Ljava/lang/String;
 
     return-void
 .end method

@@ -15,31 +15,82 @@
 
 
 # instance fields
+.field final gap:I
+
 .field final synthetic this$0:Lcom/ache/replay/PlayerActivity;
+
+.field final thumbHeight:I
 
 .field final width:I
 
 
 # direct methods
-.method constructor <init>(Lcom/ache/replay/PlayerActivity;I)V
-    .locals 0
+.method constructor <init>(Lcom/ache/replay/PlayerActivity;II)V
+    .locals 1
 
-    .line 235
+    .line 475
     iput-object p1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
     invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
 
+    .line 476
     iput p2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->width:I
 
+    iput p3, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->gap:I
+
+    .line 477
+    const/16 p3, 0x1e
+
+    invoke-virtual {p1, p3}, Lcom/ache/replay/PlayerActivity;->dp(I)I
+
+    move-result p3
+
+    const/16 v0, 0xc
+
+    invoke-virtual {p1, v0}, Lcom/ache/replay/PlayerActivity;->dp(I)I
+
+    move-result v0
+
+    sub-int/2addr p2, v0
+
+    int-to-float p2, p2
+
+    invoke-static {p1}, Lcom/ache/replay/Settings;->isWideThumb(Landroid/content/Context;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    const/high16 p1, 0x3f100000    # 0.5625f
+
+    goto :goto_0
+
+    :cond_0
+    const/high16 p1, 0x3f400000    # 0.75f
+
+    :goto_0
+    mul-float/2addr p2, p1
+
+    invoke-static {p2}, Ljava/lang/Math;->round(F)I
+
+    move-result p1
+
+    invoke-static {p3, p1}, Ljava/lang/Math;->max(II)I
+
+    move-result p1
+
+    iput p1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->thumbHeight:I
+
+    .line 478
     return-void
 .end method
 
 
 # virtual methods
-.method public getCount()I
-    .locals 1
+.method bindCard(Lcom/ache/replay/PlayerActivity$ClipCard;I)V
+    .locals 7
 
-    .line 236
+    .line 494
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
     iget-object v0, v0, Lcom/ache/replay/PlayerActivity;->files:Ljava/util/ArrayList;
@@ -48,16 +99,220 @@
 
     move-result v0
 
+    const/4 v1, 0x0
+
+    if-lt p2, v0, :cond_0
+
+    .line 495
+    iput-object v1, p1, Lcom/ache/replay/PlayerActivity$ClipCard;->file:Ljava/io/File;
+
+    invoke-virtual {p1, v1}, Lcom/ache/replay/PlayerActivity$ClipCard;->bind(Lcom/ache/replay/PlayerActivity$Info;)V
+
+    const/4 p2, 0x4
+
+    invoke-virtual {p1, p2}, Lcom/ache/replay/PlayerActivity$ClipCard;->setVisibility(I)V
+
+    invoke-virtual {p1, v1}, Lcom/ache/replay/PlayerActivity$ClipCard;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    return-void
+
+    .line 497
+    :cond_0
+    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    iget-object v0, v0, Lcom/ache/replay/PlayerActivity;->files:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/io/File;
+
+    iget-object v2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    iget-object v2, v2, Lcom/ache/replay/PlayerActivity;->cache:Landroid/util/LruCache;
+
+    invoke-virtual {v2, v0}, Landroid/util/LruCache;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/ache/replay/PlayerActivity$Info;
+
+    iget-object v3, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    iget v3, v3, Lcom/ache/replay/PlayerActivity;->index:I
+
+    const/4 v4, 0x1
+
+    const/4 v5, 0x0
+
+    if-ne p2, v3, :cond_1
+
+    move v3, v4
+
+    goto :goto_0
+
+    :cond_1
+    move v3, v5
+
+    .line 498
+    :goto_0
+    invoke-virtual {p1, v5}, Lcom/ache/replay/PlayerActivity$ClipCard;->setVisibility(I)V
+
+    new-instance v6, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;
+
+    invoke-direct {v6, p0, p2}, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;-><init>(Lcom/ache/replay/PlayerActivity$ClipAdapter;I)V
+
+    invoke-virtual {p1, v6}, Lcom/ache/replay/PlayerActivity$ClipCard;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 499
+    iput-object v0, p1, Lcom/ache/replay/PlayerActivity$ClipCard;->file:Ljava/io/File;
+
+    iput-boolean v3, p1, Lcom/ache/replay/PlayerActivity$ClipCard;->current:Z
+
+    .line 500
+    iget-object p2, p1, Lcom/ache/replay/PlayerActivity$ClipCard;->name:Landroid/widget/TextView;
+
+    iget-object v6, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    invoke-virtual {v6, v0}, Lcom/ache/replay/PlayerActivity;->game(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {p2, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    iget-object p2, p1, Lcom/ache/replay/PlayerActivity$ClipCard;->date:Landroid/widget/TextView;
+
+    iget-object v6, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    invoke-virtual {v6, v0}, Lcom/ache/replay/PlayerActivity;->date(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {p2, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 501
+    iget-object p2, p1, Lcom/ache/replay/PlayerActivity$ClipCard;->marker:Landroid/widget/TextView;
+
+    if-eqz v3, :cond_2
+
+    goto :goto_1
+
+    :cond_2
+    const/16 v5, 0x8
+
+    :goto_1
+    invoke-virtual {p2, v5}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 502
+    iget-object p2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    if-eqz v3, :cond_3
+
+    const v5, -0xcbd6c7
+
+    goto :goto_2
+
+    :cond_3
+    const v5, -0xdcdbd0
+
+    :goto_2
+    const/16 v6, 0xc
+
+    invoke-virtual {p2, v5, v6}, Lcom/ache/replay/PlayerActivity;->bg(II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object p2
+
+    .line 503
+    if-eqz v3, :cond_4
+
+    iget-object v3, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    invoke-virtual {v3, v4}, Lcom/ache/replay/PlayerActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-static {v4, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    const/16 v4, -0x7f56
+
+    invoke-virtual {p2, v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+
+    .line 504
+    :cond_4
+    new-instance v3, Landroid/graphics/drawable/RippleDrawable;
+
+    const v4, 0x38ffffff
+
+    invoke-static {v4}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v4
+
+    invoke-direct {v3, v4, p2, v1}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {p1, v3}, Lcom/ache/replay/PlayerActivity$ClipCard;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 505
+    invoke-virtual {p1, v2}, Lcom/ache/replay/PlayerActivity$ClipCard;->bind(Lcom/ache/replay/PlayerActivity$Info;)V
+
+    .line 506
+    if-nez v2, :cond_5
+
+    iget-object p1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    iget-object p1, p1, Lcom/ache/replay/PlayerActivity;->pending:Ljava/util/HashSet;
+
+    invoke-virtual {p1, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_5
+
+    iget-object p1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    iget-object p1, p1, Lcom/ache/replay/PlayerActivity;->scans:Ljava/util/concurrent/ExecutorService;
+
+    new-instance p2, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda1;
+
+    invoke-direct {p2, p0, v0}, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda1;-><init>(Lcom/ache/replay/PlayerActivity$ClipAdapter;Ljava/io/File;)V
+
+    invoke-interface {p1, p2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+
+    .line 518
+    :cond_5
+    return-void
+.end method
+
+.method public getCount()I
+    .locals 1
+
+    .line 479
+    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    iget-object v0, v0, Lcom/ache/replay/PlayerActivity;->files:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, 0x1
+
+    div-int/lit8 v0, v0, 0x2
+
     return v0
 .end method
 
 .method public getItem(I)Ljava/io/File;
     .locals 1
 
-    .line 236
+    .line 480
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
     iget-object v0, v0, Lcom/ache/replay/PlayerActivity;->files:Ljava/util/ArrayList;
+
+    mul-int/lit8 p1, p1, 0x2
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
@@ -71,7 +326,7 @@
 .method public bridge synthetic getItem(I)Ljava/lang/Object;
     .locals 0
 
-    .line 234
+    .line 473
     invoke-virtual {p0, p1}, Lcom/ache/replay/PlayerActivity$ClipAdapter;->getItem(I)Ljava/io/File;
 
     move-result-object p1
@@ -82,375 +337,122 @@
 .method public getItemId(I)J
     .locals 2
 
-    .line 236
+    .line 481
     int-to-long v0, p1
 
     return-wide v0
 .end method
 
 .method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
-    .locals 19
+    .locals 4
 
-    .line 238
-    move-object/from16 v0, p0
+    .line 483
+    instance-of p3, p2, Landroid/widget/LinearLayout;
 
-    move/from16 v1, p1
+    const/4 v0, 0x0
 
-    invoke-virtual/range {p0 .. p1}, Lcom/ache/replay/PlayerActivity$ClipAdapter;->getItem(I)Ljava/io/File;
+    if-eqz p3, :cond_0
 
-    move-result-object v2
-
-    iget-object v3, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    iget-object v3, v3, Lcom/ache/replay/PlayerActivity;->cache:Landroid/util/LruCache;
-
-    invoke-virtual {v3, v2}, Landroid/util/LruCache;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Lcom/ache/replay/PlayerActivity$Info;
-
-    iget v4, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->width:I
-
-    iget-object v5, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    const/16 v6, 0xd7
-
-    invoke-virtual {v5, v6}, Lcom/ache/replay/PlayerActivity;->dp(I)I
-
-    move-result v5
-
-    const/4 v6, 0x1
-
-    const/4 v7, 0x0
-
-    if-ge v4, v5, :cond_0
-
-    move v4, v6
+    check-cast p2, Landroid/widget/LinearLayout;
 
     goto :goto_0
 
     :cond_0
-    move v4, v7
+    iget-object p2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
-    .line 239
+    invoke-virtual {p2, v0}, Lcom/ache/replay/PlayerActivity;->row(Z)Landroid/widget/LinearLayout;
+
+    move-result-object p2
+
+    .line 484
     :goto_0
-    iget-object v5, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+    invoke-virtual {p2}, Landroid/widget/LinearLayout;->getChildCount()I
 
-    invoke-virtual {v5, v4}, Lcom/ache/replay/PlayerActivity;->row(Z)Landroid/widget/LinearLayout;
+    move-result p3
 
-    move-result-object v5
+    if-nez p3, :cond_1
 
-    iget-object v8, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+    .line 485
+    new-instance p3, Lcom/ache/replay/PlayerActivity$ClipCard;
 
-    const/4 v9, 0x6
+    iget-object v1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
-    invoke-virtual {v8, v9}, Lcom/ache/replay/PlayerActivity;->dp(I)I
+    iget v2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->thumbHeight:I
 
-    move-result v8
+    invoke-direct {p3, v1, v2}, Lcom/ache/replay/PlayerActivity$ClipCard;-><init>(Lcom/ache/replay/PlayerActivity;I)V
 
-    iget-object v10, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+    iget v1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->width:I
 
-    const/4 v11, 0x7
+    const/4 v2, -0x2
 
-    invoke-virtual {v10, v11}, Lcom/ache/replay/PlayerActivity;->dp(I)I
+    invoke-virtual {p2, p3, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;II)V
 
-    move-result v10
+    .line 486
+    new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
-    iget-object v12, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+    iget v1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->width:I
 
-    invoke-virtual {v12, v9}, Lcom/ache/replay/PlayerActivity;->dp(I)I
+    invoke-direct {p3, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    move-result v9
+    .line 487
+    iget v1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->gap:I
 
-    iget-object v12, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+    invoke-virtual {p3, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 
-    invoke-virtual {v12, v11}, Lcom/ache/replay/PlayerActivity;->dp(I)I
+    new-instance v1, Lcom/ache/replay/PlayerActivity$ClipCard;
 
-    move-result v12
+    iget-object v2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
-    invoke-virtual {v5, v8, v10, v9, v12}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    iget v3, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->thumbHeight:I
 
-    iget-object v8, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+    invoke-direct {v1, v2, v3}, Lcom/ache/replay/PlayerActivity$ClipCard;-><init>(Lcom/ache/replay/PlayerActivity;I)V
 
-    iget v8, v8, Lcom/ache/replay/PlayerActivity;->index:I
+    invoke-virtual {p2, v1, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    if-ne v1, v8, :cond_1
-
-    iget-object v8, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    const v9, 0x22ff719c
-
-    const/16 v10, 0x8
-
-    invoke-virtual {v8, v9, v10}, Lcom/ache/replay/PlayerActivity;->bg(II)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v8
-
-    invoke-virtual {v5, v8}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 240
+    .line 489
     :cond_1
-    new-instance v8, Landroid/widget/FrameLayout;
+    invoke-virtual {p2, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
-    iget-object v9, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+    move-result-object p3
 
-    invoke-direct {v8, v9}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+    check-cast p3, Lcom/ache/replay/PlayerActivity$ClipCard;
 
-    const v9, -0xd8d9c8
+    mul-int/lit8 p1, p1, 0x2
 
-    invoke-virtual {v8, v9}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
+    invoke-virtual {p0, p3, p1}, Lcom/ache/replay/PlayerActivity$ClipAdapter;->bindCard(Lcom/ache/replay/PlayerActivity$ClipCard;I)V
 
-    iget v9, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->width:I
+    .line 490
+    const/4 p3, 0x1
 
-    if-eqz v4, :cond_2
+    invoke-virtual {p2, p3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
-    iget-object v10, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+    move-result-object v0
 
-    const/16 v12, 0x16
+    check-cast v0, Lcom/ache/replay/PlayerActivity$ClipCard;
 
-    invoke-virtual {v10, v12}, Lcom/ache/replay/PlayerActivity;->dp(I)I
+    add-int/2addr p1, p3
 
-    move-result v10
+    invoke-virtual {p0, v0, p1}, Lcom/ache/replay/PlayerActivity$ClipAdapter;->bindCard(Lcom/ache/replay/PlayerActivity$ClipCard;I)V
 
-    sub-int/2addr v9, v10
-
-    goto :goto_1
-
-    :cond_2
-    int-to-double v9, v9
-
-    const-wide v12, 0x3fd70a3d70a3d70aL    # 0.36
-
-    mul-double/2addr v9, v12
-
-    double-to-int v9, v9
-
-    :goto_1
-    mul-int/lit8 v10, v9, 0x9
-
-    div-int/lit8 v10, v10, 0x10
-
-    invoke-virtual {v5, v8, v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;II)V
-
-    .line 241
-    new-instance v9, Landroid/widget/ImageView;
-
-    iget-object v10, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    invoke-direct {v9, v10}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
-
-    sget-object v10, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
-
-    invoke-virtual {v9, v10}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
-
-    iget-object v12, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    const/16 v16, -0x1
-
-    const/16 v17, 0x11
-
-    const/4 v15, -0x1
-
-    move-object v13, v8
-
-    move-object v14, v9
-
-    invoke-virtual/range {v12 .. v17}, Lcom/ache/replay/PlayerActivity;->add(Landroid/widget/FrameLayout;Landroid/view/View;III)V
-
-    .line 242
-    iget-object v10, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    const/16 v12, 0xa
-
-    const-string v15, ""
-
-    invoke-virtual {v10, v15, v12}, Lcom/ache/replay/PlayerActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
-
-    move-result-object v10
-
-    iget-object v12, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    const/high16 v13, -0x45000000    # -0.001953125f
-
-    const/4 v14, 0x4
-
-    invoke-virtual {v12, v13, v14}, Lcom/ache/replay/PlayerActivity;->bg(II)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v12
-
-    invoke-virtual {v10, v12}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    iget-object v12, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    const/16 v16, -0x2
-
-    const v17, 0x800055
-
-    const/16 v18, -0x2
-
-    move-object v13, v8
-
-    move-object v14, v10
-
-    move-object v8, v15
-
-    move/from16 v15, v18
-
-    invoke-virtual/range {v12 .. v17}, Lcom/ache/replay/PlayerActivity;->add(Landroid/widget/FrameLayout;Landroid/view/View;III)V
-
-    .line 243
-    iget-object v12, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    invoke-virtual {v12, v6}, Lcom/ache/replay/PlayerActivity;->row(Z)Landroid/widget/LinearLayout;
-
-    move-result-object v6
-
-    if-eqz v4, :cond_3
-
-    move v4, v7
-
-    goto :goto_2
-
-    :cond_3
-    iget-object v4, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    invoke-virtual {v4, v11}, Lcom/ache/replay/PlayerActivity;->dp(I)I
-
-    move-result v4
-
-    :goto_2
-    invoke-virtual {v6, v4, v7, v7, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    const/4 v4, -0x1
-
-    const/4 v11, -0x2
-
-    invoke-virtual {v5, v6, v4, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;II)V
-
-    .line 244
-    iget-object v12, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    iget-object v13, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    invoke-virtual {v13, v2}, Lcom/ache/replay/PlayerActivity;->game(Ljava/io/File;)Ljava/lang/String;
-
-    move-result-object v13
-
-    const/16 v14, 0xd
-
-    invoke-virtual {v12, v13, v14}, Lcom/ache/replay/PlayerActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
-
-    move-result-object v12
-
-    iget-object v13, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    iget-object v14, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    invoke-virtual {v14, v2}, Lcom/ache/replay/PlayerActivity;->date(Ljava/io/File;)Ljava/lang/String;
-
-    move-result-object v14
-
-    const/16 v15, 0xb
-
-    invoke-virtual {v13, v14, v15}, Lcom/ache/replay/PlayerActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
-
-    move-result-object v13
-
-    iget-object v14, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    invoke-virtual {v14, v8, v15}, Lcom/ache/replay/PlayerActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
-
-    move-result-object v8
-
-    filled-new-array {v12, v13, v8}, [Landroid/widget/TextView;
-
-    move-result-object v13
-
-    :goto_3
-    const/4 v14, 0x3
-
-    if-ge v7, v14, :cond_4
-
-    aget-object v14, v13, v7
-
-    const v15, 0x800003
-
-    invoke-virtual {v14, v15}, Landroid/widget/TextView;->setGravity(I)V
-
-    const v15, -0x3a3b32
-
-    invoke-virtual {v14, v15}, Landroid/widget/TextView;->setTextColor(I)V
-
-    invoke-virtual {v6, v14, v4, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;II)V
-
-    add-int/lit8 v7, v7, 0x1
-
-    goto :goto_3
-
-    :cond_4
-    iget-object v6, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    iget v6, v6, Lcom/ache/replay/PlayerActivity;->index:I
-
-    if-ne v1, v6, :cond_5
-
-    const/16 v4, -0x7f56
-
-    :cond_5
-    invoke-virtual {v12, v4}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 245
-    if-eqz v3, :cond_6
-
-    iget-object v1, v3, Lcom/ache/replay/PlayerActivity$Info;->cover:Landroid/graphics/Bitmap;
-
-    invoke-virtual {v9, v1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-
-    iget-object v1, v3, Lcom/ache/replay/PlayerActivity$Info;->duration:Ljava/lang/String;
-
-    invoke-virtual {v10, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    iget-object v1, v3, Lcom/ache/replay/PlayerActivity$Info;->details:Ljava/lang/String;
-
-    invoke-virtual {v8, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    goto :goto_4
-
-    .line 246
-    :cond_6
-    iget-object v1, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    iget-object v1, v1, Lcom/ache/replay/PlayerActivity;->pending:Ljava/util/HashSet;
-
-    invoke-virtual {v1, v2}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_7
-
-    iget-object v1, v0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
-
-    iget-object v1, v1, Lcom/ache/replay/PlayerActivity;->scans:Ljava/util/concurrent/ExecutorService;
-
-    new-instance v3, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;
-
-    move-object/from16 v4, p3
-
-    invoke-direct {v3, v0, v2, v4}, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda0;-><init>(Lcom/ache/replay/PlayerActivity$ClipAdapter;Ljava/io/File;Landroid/view/ViewGroup;)V
-
-    invoke-interface {v1, v3}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
-
-    .line 247
-    :cond_7
-    :goto_4
-    return-object v5
+    .line 491
+    return-object p2
 .end method
 
-.method synthetic lambda$getView$0$com-ache-replay-PlayerActivity$ClipAdapter(Ljava/io/File;Lcom/ache/replay/PlayerActivity$Info;Landroid/view/ViewGroup;)V
-    .locals 1
+.method synthetic lambda$bindCard$0$com-ache-replay-PlayerActivity$ClipAdapter(ILandroid/view/View;)V
+    .locals 0
 
-    .line 246
+    .line 498
+    iget-object p2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    invoke-virtual {p2, p1}, Lcom/ache/replay/PlayerActivity;->switchClip(I)V
+
+    return-void
+.end method
+
+.method synthetic lambda$bindCard$1$com-ache-replay-PlayerActivity$ClipAdapter(Ljava/io/File;Lcom/ache/replay/PlayerActivity$Info;)V
+    .locals 6
+
+    .line 507
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
     iget-boolean v0, v0, Lcom/ache/replay/PlayerActivity;->dead:Z
@@ -459,6 +461,7 @@
 
     return-void
 
+    .line 508
     :cond_0
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
@@ -468,32 +471,104 @@
 
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
+    iget-object v0, v0, Lcom/ache/replay/PlayerActivity;->files:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    return-void
+
+    .line 509
+    :cond_1
+    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
     iget-object v0, v0, Lcom/ache/replay/PlayerActivity;->cache:Landroid/util/LruCache;
 
     invoke-virtual {v0, p1, p2}, Landroid/util/LruCache;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    iget-object p1, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+    .line 510
+    iget-object v0, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
-    iget-boolean p1, p1, Lcom/ache/replay/PlayerActivity;->drawer:Z
+    iget-object v0, v0, Lcom/ache/replay/PlayerActivity;->clipGrid:Landroid/widget/ListView;
 
-    if-eqz p1, :cond_1
+    if-eqz v0, :cond_4
 
-    instance-of p1, p3, Landroid/widget/ListView;
+    const/4 v0, 0x0
 
-    if-eqz p1, :cond_1
+    move v1, v0
 
-    check-cast p3, Landroid/widget/ListView;
+    :goto_0
+    iget-object v2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
-    invoke-virtual {p3}, Landroid/widget/ListView;->invalidateViews()V
+    iget-object v2, v2, Lcom/ache/replay/PlayerActivity;->clipGrid:Landroid/widget/ListView;
 
-    :cond_1
+    invoke-virtual {v2}, Landroid/widget/ListView;->getChildCount()I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_4
+
+    .line 511
+    iget-object v2, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
+
+    iget-object v2, v2, Lcom/ache/replay/PlayerActivity;->clipGrid:Landroid/widget/ListView;
+
+    invoke-virtual {v2, v1}, Landroid/widget/ListView;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/widget/LinearLayout;
+
+    .line 512
+    move v3, v0
+
+    :goto_1
+    const/4 v4, 0x2
+
+    if-ge v3, v4, :cond_3
+
+    .line 513
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/ache/replay/PlayerActivity$ClipCard;
+
+    .line 514
+    iget-object v5, v4, Lcom/ache/replay/PlayerActivity$ClipCard;->file:Ljava/io/File;
+
+    invoke-virtual {p1, v5}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_2
+
+    invoke-virtual {v4, p2}, Lcom/ache/replay/PlayerActivity$ClipCard;->bind(Lcom/ache/replay/PlayerActivity$Info;)V
+
+    .line 512
+    :cond_2
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_1
+
+    .line 510
+    :cond_3
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    .line 517
+    :cond_4
     return-void
 .end method
 
-.method synthetic lambda$getView$1$com-ache-replay-PlayerActivity$ClipAdapter(Ljava/io/File;Landroid/view/ViewGroup;)V
+.method synthetic lambda$bindCard$2$com-ache-replay-PlayerActivity$ClipAdapter(Ljava/io/File;)V
     .locals 3
 
-    .line 246
+    .line 506
     iget-object v0, p0, Lcom/ache/replay/PlayerActivity$ClipAdapter;->this$0:Lcom/ache/replay/PlayerActivity;
 
     invoke-virtual {v0, p1}, Lcom/ache/replay/PlayerActivity;->inspect(Ljava/io/File;)Lcom/ache/replay/PlayerActivity$Info;
@@ -504,11 +579,12 @@
 
     iget-object v1, v1, Lcom/ache/replay/PlayerActivity;->ui:Landroid/os/Handler;
 
-    new-instance v2, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda1;
+    new-instance v2, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda2;
 
-    invoke-direct {v2, p0, p1, v0, p2}, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda1;-><init>(Lcom/ache/replay/PlayerActivity$ClipAdapter;Ljava/io/File;Lcom/ache/replay/PlayerActivity$Info;Landroid/view/ViewGroup;)V
+    invoke-direct {v2, p0, p1, v0}, Lcom/ache/replay/PlayerActivity$ClipAdapter$$ExternalSyntheticLambda2;-><init>(Lcom/ache/replay/PlayerActivity$ClipAdapter;Ljava/io/File;Lcom/ache/replay/PlayerActivity$Info;)V
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
+    .line 517
     return-void
 .end method
