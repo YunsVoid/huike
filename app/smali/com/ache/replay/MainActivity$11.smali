@@ -90,7 +90,7 @@
 
     invoke-direct {p2, v0}, Lcom/ache/replay/MainActivity$16;-><init>(Lcom/ache/replay/MainActivity;)V
 
-    const-wide/16 v0, 0x3e8
+    const-wide/16 v0, 0x0
 
     invoke-virtual {p1, p2, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
     :try_end_1

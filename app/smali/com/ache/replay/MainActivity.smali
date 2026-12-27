@@ -18,7 +18,6 @@
 
 .field mAnnouncementResumeReady:Z
 
-.field private mHasResumed:Z
 
 .field private mDurValue:Landroid/widget/TextView;
 
@@ -1719,7 +1718,6 @@
     const/4 v0, 0x1
     iput-boolean v0, v1, Lcom/ache/replay/MainActivity;->mAnnouncementResumeReady:Z
 
-    invoke-static/range {p0 .. p0}, Lcom/ache/replay/UpdateChecker;->checkOnLaunch(Landroid/app/Activity;)V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_3
 
@@ -2566,22 +2564,7 @@
     :appearance_current
     iput-object v0, p0, Lcom/ache/replay/MainActivity;->mAppearanceSignature:Ljava/lang/String;
 
-    iget-boolean v0, p0, Lcom/ache/replay/MainActivity;->mHasResumed:Z
-    const/4 v1, 0x1
-    iput-boolean v1, p0, Lcom/ache/replay/MainActivity;->mHasResumed:Z
-    if-eqz v0, :announcement_resume_done
-    iget-boolean v0, p0, Lcom/ache/replay/MainActivity;->mAnnouncementResumeReady:Z
-    if-eqz v0, :announcement_resume_done
-    const-string v0, "replay_privacy"
-    const/4 v1, 0x0
-    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
-    move-result-object v0
-    const-string v2, "acked_v1"
-    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    if-eqz v0, :announcement_resume_done
     invoke-static {p0}, Lcom/ache/replay/UpdateChecker;->checkOnLaunch(Landroid/app/Activity;)V
-    :announcement_resume_done
 
     .line 266
     invoke-static {p0}, Lcom/ache/replay/ErrorLog;->beginIfNeeded(Landroid/content/Context;)V
