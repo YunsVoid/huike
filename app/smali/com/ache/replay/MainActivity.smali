@@ -2181,17 +2181,12 @@
     move-result-object v8
 
     .line 203
-    invoke-static/range {p0 .. p0}, Lcom/ache/replay/Hos4;->m3RowBg(Landroid/content/Context;)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v14
-
+    const/4 v14, 0x0
     invoke-virtual {v6, v14}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 204
-    invoke-static/range {p0 .. p0}, Lcom/ache/replay/Hos4;->m3RowBg(Landroid/content/Context;)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v14
-
+    new-instance v14, Lcom/ache/replay/HomeEntryDivider;
+    invoke-direct {v14, v1}, Lcom/ache/replay/HomeEntryDivider;-><init>(Landroid/content/Context;)V
     invoke-virtual {v12, v14}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 205
@@ -2223,8 +2218,8 @@
     const-string v14, "\u67e5\u770b\u6700\u65b0\u516c\u544a"
     invoke-static {v1, v12, v14, v3, v6}, Lcom/ache/replay/Hos4;->actionRowLiquid(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/widget/LinearLayout;
     move-result-object v6
-    invoke-static {v1}, Lcom/ache/replay/Hos4;->m3RowBg(Landroid/content/Context;)Landroid/graphics/drawable/Drawable;
-    move-result-object v12
+    new-instance v12, Lcom/ache/replay/HomeEntryDivider;
+    invoke-direct {v12, v1}, Lcom/ache/replay/HomeEntryDivider;-><init>(Landroid/content/Context;)V
     invoke-virtual {v6, v12}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
     const v12, 0x4479c000
     invoke-static {v6, v12}, Lcom/ache/replay/Hos4;->tappable(Landroid/view/View;F)V
@@ -2564,7 +2559,18 @@
     :appearance_current
     iput-object v0, p0, Lcom/ache/replay/MainActivity;->mAppearanceSignature:Ljava/lang/String;
 
+    iget-boolean v0, p0, Lcom/ache/replay/MainActivity;->mAnnouncementResumeReady:Z
+    if-eqz v0, :announcement_resume_done
+    const-string v0, "replay_privacy"
+    const/4 v1, 0x0
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    move-result-object v0
+    const-string v2, "acked_v1"
+    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v0
+    if-eqz v0, :announcement_resume_done
     invoke-static {p0}, Lcom/ache/replay/UpdateChecker;->checkOnLaunch(Landroid/app/Activity;)V
+    :announcement_resume_done
 
     .line 266
     invoke-static {p0}, Lcom/ache/replay/ErrorLog;->beginIfNeeded(Landroid/content/Context;)V

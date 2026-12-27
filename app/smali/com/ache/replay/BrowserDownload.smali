@@ -62,10 +62,7 @@
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     return-void
     :missing
-    const-string v0, "未找到浏览器，请先安装或启用浏览器"
-    const/4 v1, 0x1
-    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-    move-result-object v0
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-    return-void
+    new-instance v0, Landroid/content/ActivityNotFoundException;
+    invoke-direct {v0}, Landroid/content/ActivityNotFoundException;-><init>()V
+    throw v0
 .end method

@@ -82,6 +82,7 @@
 .end field
 
 .field private mBufferBytes:J
+.field private bufferLimit:J
 
 .field private mButton:Landroid/view/View;
 
@@ -1447,11 +1448,15 @@
     return v0
 .end method
 
-.method private static mixPcm([B[BI)[B
+.method private static mixPcm([B[BI[B)[B
     .locals 6
 
     .line 971
-    new-array v0, p2, [B
+    move-object v0, p3
+    # Preserve the zero tail of a fresh array on an odd partial read.
+    add-int/lit8 v1, p2, -0x1
+    const/4 v2, 0x0
+    aput-byte v2, v0, v1
 
     .line 972
     const/4 v1, 0x0
@@ -4477,9 +4482,14 @@
 
     .line 614
     :cond_1
+    iget-wide v0, p0, Lcom/ache/replay/ReplayService;->bufferLimit:J
+    const-wide/16 v2, 0x0
+    cmp-long v2, v0, v2
+    if-gtz v2, :goto_1
     invoke-static {p0}, Lcom/ache/replay/Settings;->bufferBudgetBytes(Landroid/content/Context;)J
 
     move-result-wide v0
+    iput-wide v0, p0, Lcom/ache/replay/ReplayService;->bufferLimit:J
 
     .line 615
     :goto_1
@@ -5136,7 +5146,7 @@
 .end method
 
 .method public pumpAudio()V
-    .locals 21
+    .locals 22
 
     .line 995
     move-object/from16 v1, p0
@@ -5148,6 +5158,8 @@
 
     .line 997
     new-array v4, v2, [B
+    new-array v0, v2, [B
+    move-object/16 v21, v0
 
     .line 998
     new-instance v5, Landroid/media/MediaCodec$BufferInfo;
@@ -5225,7 +5237,8 @@
     if-lez v11, :cond_2
 
     .line 1010
-    invoke-static {v3, v4, v12}, Lcom/ache/replay/ReplayService;->mixPcm([B[BI)[B
+    move-object/from16 v13, v21
+    invoke-static {v3, v4, v12, v13}, Lcom/ache/replay/ReplayService;->mixPcm([B[BI[B)[B
 
     move-result-object v0
 
@@ -5540,10 +5553,12 @@
 .end method
 
 .method public pumpEncoder()V
-    .locals 20
+    .locals 22
 
     .line 443
     move-object/from16 v1, p0
+    const/4 v0, 0x0
+    move-object/16 v20, v0
 
     new-instance v2, Landroid/media/MediaCodec$BufferInfo;
 
@@ -5660,10 +5675,7 @@
     iget v10, v2, Landroid/media/MediaCodec$BufferInfo;->size:I
 
     .line 471
-    new-array v12, v10, [B
-
-    .line 472
-    invoke-virtual {v8, v12}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
+    move-object/16 v21, v8
 
     .line 473
     iget v8, v2, Landroid/media/MediaCodec$BufferInfo;->flags:I
@@ -5715,6 +5727,22 @@
     if-nez v11, :cond_7
 
     .line 479
+    # Only the synchronous disk writer may borrow this thread-local buffer.
+    move-object/from16 v12, v20
+    if-eqz v12, :allocate_disk
+    array-length v11, v12
+    if-ge v11, v10, :read_disk
+    :allocate_disk
+    const v11, 0x40000
+    if-gt v10, v11, :large_disk
+    new-array v12, v11, [B
+    move-object/16 v20, v12
+    goto :read_disk
+    :large_disk
+    new-array v12, v10, [B
+    :read_disk
+    move-object/from16 v11, v21
+    invoke-virtual {v11, v12, v3, v10}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
     iget-wide v10, v2, Landroid/media/MediaCodec$BufferInfo;->presentationTimeUs:J
 
     move-wide/from16 v16, v10
@@ -5727,7 +5755,9 @@
 
     move/from16 v16, v8
 
-    invoke-virtual/range {v11 .. v16}, Lcom/ache/replay/FrameSpool;->append([BJZZ)Z
+    iget v9, v2, Landroid/media/MediaCodec$BufferInfo;->size:I
+    move/from16 v17, v9
+    invoke-virtual/range {v11 .. v17}, Lcom/ache/replay/FrameSpool;->append([BJZZI)Z
 
     move-result v8
 
@@ -5748,6 +5778,9 @@
 
     .line 485
     :cond_7
+    new-array v12, v10, [B
+    move-object/from16 v11, v21
+    invoke-virtual {v11, v12}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
     iget-object v13, v1, Lcom/ache/replay/ReplayService;->mBuffer:Ljava/util/ArrayDeque;
 
     monitor-enter v13

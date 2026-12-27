@@ -2092,17 +2092,6 @@
 
     .line 1063
     :goto_0
-    new-instance p1, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {p1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    .line 1064
-    const-string v1, "\u5bfc\u51fa\u5b8c\u6210"
-
-    invoke-virtual {p1, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p1
-
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2146,23 +2135,9 @@
 
     move-result-object p2
 
-    invoke-virtual {p1, p2}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p1
-
-    .line 1066
-    const-string p2, "\u77e5\u9053\u4e86"
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p1, p2, v0}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p1
-
-    .line 1067
-    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
-
-    .line 1068
+    const/4 v0, 0x2
+    const/4 v1, 0x0
+    invoke-static {p0, p2, v0, v1}, Lcom/ache/replay/LogDialogs;->message(Landroid/app/Activity;Ljava/lang/String;ILandroid/content/DialogInterface$OnClickListener;)V
     return-void
 
     .line 1052
@@ -2596,116 +2571,11 @@
 .end method
 
 .method private showLogEntry(Ljava/lang/String;)V
-    .locals 4
-
-    .line 1017
-    new-instance v0, Landroid/widget/TextView;
-
-    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 1018
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 1019
-    const/high16 v1, 0x41380000    # 11.5f
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 1020
-    sget-object v1, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 1021
-    const v1, -0x26221e
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 1022
+    .locals 2
+    new-instance v0, Lcom/ache/replay/SettingsActivity$24;
+    invoke-direct {v0, p0, p1}, Lcom/ache/replay/SettingsActivity$24;-><init>(Lcom/ache/replay/SettingsActivity;Ljava/lang/String;)V
     const/4 v1, 0x1
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextIsSelectable(Z)V
-
-    .line 1023
-    const/high16 v1, 0x40200000    # 2.5f
-
-    invoke-static {p0, v1}, Lcom/ache/replay/Hos4;->dp(Landroid/content/Context;F)I
-
-    move-result v1
-
-    int-to-float v1, v1
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setLineSpacing(FF)V
-
-    .line 1024
-    const/high16 v1, 0x41900000    # 18.0f
-
-    invoke-static {p0, v1}, Lcom/ache/replay/Hos4;->dp(Landroid/content/Context;F)I
-
-    move-result v1
-
-    .line 1025
-    const/high16 v2, 0x40c00000    # 6.0f
-
-    invoke-static {p0, v2}, Lcom/ache/replay/Hos4;->dp(Landroid/content/Context;F)I
-
-    move-result v2
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v0, v1, v2, v1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 1027
-    new-instance v1, Landroid/widget/ScrollView;
-
-    invoke-direct {v1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
-
-    .line 1028
-    invoke-virtual {v1, v0}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
-
-    .line 1030
-    new-instance v0, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    .line 1031
-    const-string v2, "\u65e5\u5fd7\u8be6\u60c5"
-
-    invoke-virtual {v0, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    .line 1032
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    new-instance v1, Lcom/ache/replay/SettingsActivity$24;
-
-    invoke-direct {v1, p0, p1}, Lcom/ache/replay/SettingsActivity$24;-><init>(Lcom/ache/replay/SettingsActivity;Ljava/lang/String;)V
-
-    .line 1033
-    const-string p1, "\u590d\u5236"
-
-    invoke-virtual {v0, p1, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p1
-
-    .line 1045
-    const-string v0, "\u5173\u95ed"
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p1, v0, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p1
-
-    .line 1046
-    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
-
-    .line 1047
+    invoke-static {p0, p1, v1, v0}, Lcom/ache/replay/LogDialogs;->message(Landroid/app/Activity;Ljava/lang/String;ILandroid/content/DialogInterface$OnClickListener;)V
     return-void
 .end method
 
@@ -2895,17 +2765,6 @@
     .line 1217
     :cond_2
     :try_start_1
-    new-instance v1, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    const-string v3, "\u9519\u8bef\u65e5\u5fd7"
-
-    .line 1218
-    invoke-virtual {v1, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v1
-
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -2955,32 +2814,10 @@
 
     move-result-object v0
 
-    invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    const-string v1, "\u77e5\u9053\u4e86"
-
-    .line 1221
-    const/4 v2, 0x0
-
-    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    const-string v1, "\u6e05\u7a7a\u65e5\u5fd7"
-
     new-instance v2, Lcom/ache/replay/SettingsActivity$31;
-
     invoke-direct {v2, p0}, Lcom/ache/replay/SettingsActivity$31;-><init>(Lcom/ache/replay/SettingsActivity;)V
-
-    .line 1222
-    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    .line 1229
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    const/4 v1, 0x0
+    invoke-static {p0, v0, v1, v2}, Lcom/ache/replay/LogDialogs;->message(Landroid/app/Activity;Ljava/lang/String;ILandroid/content/DialogInterface$OnClickListener;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 

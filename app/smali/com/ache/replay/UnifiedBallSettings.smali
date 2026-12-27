@@ -625,7 +625,15 @@
 
     invoke-interface {p2}, Landroid/content/DialogInterface;->dismiss()V
 
-    invoke-virtual {p1}, Landroid/app/Activity;->recreate()V
+    move-object p2, p1
+    if-eqz v0, :single_tap
+    const-string p1, "双击"
+    goto :gesture_ready
+    :single_tap
+    const-string p1, "单击"
+    :gesture_ready
+    const-string p0, "保存回放手势"
+    invoke-static {p2, p0, p1}, Lcom/ache/replay/UnifiedBallSettings;->updateValue(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -746,7 +754,23 @@
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
     .line 133
-    invoke-virtual {p3}, Landroid/app/Activity;->recreate()V
+    invoke-static {p3}, Lcom/ache/replay/ReplayOverlayOptions;->bubbleEnabled(Landroid/content/Context;)Z
+    move-result p0
+    if-eqz p0, :bubble_off
+    invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object p1
+    const-string p0, "%"
+    invoke-virtual {p1, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object p1
+    const-string p0, "开启 · "
+    invoke-virtual {p0, p1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object p1
+    goto :bubble_ready
+    :bubble_off
+    const-string p1, "关闭"
+    :bubble_ready
+    const-string p0, "保存气泡"
+    invoke-static {p3, p0, p1}, Lcom/ache/replay/UnifiedBallSettings;->updateValue(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 134
     return-void
@@ -896,7 +920,13 @@
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
     .line 94
-    invoke-virtual {p2}, Landroid/app/Activity;->recreate()V
+    invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object p1
+    const-string p0, "%"
+    invoke-virtual {p1, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object p1
+    const-string p0, "短片按钮大小"
+    invoke-static {p2, p0, p1}, Lcom/ache/replay/UnifiedBallSettings;->updateValue(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 95
     return-void
@@ -960,7 +990,13 @@
     invoke-virtual {p2}, Landroid/app/AlertDialog;->dismiss()V
 
     .line 63
-    invoke-virtual {p3}, Landroid/app/Activity;->recreate()V
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object p1
+    const-string p0, " 秒"
+    invoke-virtual {p1, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object p1
+    const-string p0, "长按保存短片"
+    invoke-static {p3, p0, p1}, Lcom/ache/replay/UnifiedBallSettings;->updateValue(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 64
     return-void
@@ -1062,6 +1098,8 @@
 
     move-result-object v1
 
+    move-object v6, p1
+
     filled-new-array {p0, p1, p2, v1, p3}, [Ljava/lang/Object;
 
     move-result-object p0
@@ -1072,7 +1110,11 @@
 
     move-result-object p0
 
-    check-cast p0, Landroid/view/View;
+    check-cast p0, Landroid/view/ViewGroup;
+    const/4 v1, 0x1
+    invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    move-result-object v1
+    invoke-virtual {v1, v6}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -1133,5 +1175,20 @@
     move-exception p0
 
     :goto_0
+    return-void
+.end method
+
+.method private static updateValue(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 1
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v0
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+    move-result-object v0
+    if-eqz v0, :done
+    check-cast v0, Landroid/widget/TextView;
+    invoke-virtual {v0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :done
     return-void
 .end method

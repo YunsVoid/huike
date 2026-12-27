@@ -26,16 +26,16 @@
 .method constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 0
 
-    .line 47
+    .line 55
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 48
+    .line 56
     iput-object p1, p0, Lcom/ache/replay/UpdateChecker$Notice;->title:Ljava/lang/String;
 
     iput-object p2, p0, Lcom/ache/replay/UpdateChecker$Notice;->text:Ljava/lang/String;
 
     iput-object p3, p0, Lcom/ache/replay/UpdateChecker$Notice;->url:Ljava/lang/String;
 
-    .line 49
+    .line 57
     return-void
 .end method

@@ -15,9 +15,15 @@
 
 
 # static fields
+.field private static final DOWNLOAD_HELP:Ljava/lang/String; = "\u5982\u65e0\u6cd5\u4e0b\u8f7d\uff0c\u8bf7\u52a0\u5165\u4ea4\u6d41\u7fa4\u83b7\u53d6\u65b0\u7248\u672c\u3002"
+
+.field private static final GROUP_URL:Ljava/lang/String; = "https://qm.qq.com/q/uchzisa2iI"
+
 .field private static final INSTANCE:Lcom/ache/replay/UpdateChecker;
 
 .field private static final IO:Ljava/util/concurrent/ExecutorService;
+
+.field private static final JOIN_GROUP:Ljava/lang/String; = "\u52a0\u5165\u4ea4\u6d41\u7fa4"
 
 .field private static final RELEASES:Ljava/lang/String; = "https://github.com/YunsVoid/huike/releases"
 
@@ -83,7 +89,7 @@
 .method static constructor <clinit>()V
     .locals 2
 
-    .line 33
+    .line 41
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -94,7 +100,7 @@
 
     sput-object v0, Lcom/ache/replay/UpdateChecker;->UI:Landroid/os/Handler;
 
-    .line 34
+    .line 42
     const/4 v0, 0x2
 
     invoke-static {v0}, Ljava/util/concurrent/Executors;->newFixedThreadPool(I)Ljava/util/concurrent/ExecutorService;
@@ -103,7 +109,7 @@
 
     sput-object v0, Lcom/ache/replay/UpdateChecker;->IO:Ljava/util/concurrent/ExecutorService;
 
-    .line 35
+    .line 43
     new-instance v0, Lcom/ache/replay/UpdateChecker;
 
     invoke-direct {v0}, Lcom/ache/replay/UpdateChecker;-><init>()V
@@ -116,8 +122,17 @@
 .method public constructor <init>()V
     .locals 0
 
-    .line 30
+    .line 35
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method static synthetic access$000(Landroid/app/Activity;Ljava/lang/String;)V
+    .locals 0
+
+    .line 35
+    invoke-static {p0, p1}, Lcom/ache/replay/UpdateChecker;->toast(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -125,7 +140,7 @@
 .method public static checkNow(Landroid/app/Activity;)V
     .locals 2
 
-    .line 191
+    .line 226
     invoke-static {p0}, Lcom/ache/replay/UpdateChecker;->register(Landroid/app/Activity;)V
 
     sget-object v0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
@@ -140,7 +155,7 @@
 
     iput-object v1, v0, Lcom/ache/replay/UpdateChecker;->manual:Ljava/lang/Class;
 
-    .line 192
+    .line 227
     sget-object v0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
 
     iget-boolean v0, v0, Lcom/ache/replay/UpdateChecker;->fetching:Z
@@ -151,7 +166,7 @@
 
     invoke-static {p0, v0}, Lcom/ache/replay/UpdateChecker;->toast(Landroid/app/Activity;Ljava/lang/String;)V
 
-    .line 193
+    .line 228
     :cond_0
     sget-object v0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
 
@@ -163,14 +178,14 @@
 
     invoke-direct {v0, v1, p0}, Lcom/ache/replay/UpdateChecker;->request(ZLjava/lang/String;)V
 
-    .line 194
+    .line 229
     return-void
 .end method
 
 .method public static checkOnLaunch(Landroid/app/Activity;)V
     .locals 3
 
-    .line 179
+    .line 214
     invoke-static {p0}, Lcom/ache/replay/UpdateChecker;->valid(Landroid/app/Activity;)Z
 
     move-result v0
@@ -195,40 +210,40 @@
 
     goto :goto_0
 
-    .line 180
+    .line 215
     :cond_0
     invoke-static {p0}, Lcom/ache/replay/UpdateChecker;->register(Landroid/app/Activity;)V
 
-    .line 181
+    .line 216
     sget-object v0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
 
     iput-object p0, v0, Lcom/ache/replay/UpdateChecker;->home:Landroid/app/Activity;
 
-    .line 182
+    .line 217
     sget-object v0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
 
     iput-object p0, v0, Lcom/ache/replay/UpdateChecker;->resumed:Landroid/app/Activity;
 
-    .line 183
+    .line 218
     sget-object v0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
 
     iput-boolean v1, v0, Lcom/ache/replay/UpdateChecker;->leavingForDownload:Z
 
-    .line 184
+    .line 219
     sget-object v0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
 
     iget-boolean v0, v0, Lcom/ache/replay/UpdateChecker;->checked:Z
 
     if-nez v0, :cond_1
 
-    .line 185
+    .line 220
     sget-object v0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
 
     const/4 v2, 0x1
 
     iput-boolean v2, v0, Lcom/ache/replay/UpdateChecker;->checked:Z
 
-    .line 186
+    .line 221
     sget-object v0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
 
     invoke-static {p0}, Lcom/ache/replay/ErrorLog;->appVersion(Landroid/content/Context;)Ljava/lang/String;
@@ -237,16 +252,16 @@
 
     invoke-direct {v0, v1, p0}, Lcom/ache/replay/UpdateChecker;->request(ZLjava/lang/String;)V
 
-    .line 188
+    .line 223
     :cond_1
     sget-object p0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
 
     invoke-direct {p0}, Lcom/ache/replay/UpdateChecker;->present()V
 
-    .line 189
+    .line 224
     return-void
 
-    .line 179
+    .line 214
     :cond_2
     :goto_0
     return-void
@@ -255,7 +270,7 @@
 .method private complete(ZLjava/lang/String;Lcom/ache/replay/UpdateChecker$Notice;Z)V
     .locals 5
 
-    .line 121
+    .line 129
     if-eqz p1, :cond_0
 
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->announcement:Ljava/lang/Class;
@@ -265,11 +280,11 @@
     :cond_0
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->manual:Ljava/lang/Class;
 
-    .line 122
+    .line 130
     :goto_0
     iget-object v1, p0, Lcom/ache/replay/UpdateChecker;->resumed:Landroid/app/Activity;
 
-    .line 123
+    .line 131
     const/4 v2, 0x0
 
     const/4 v3, 0x0
@@ -287,7 +302,7 @@
 
     iput-object v3, p0, Lcom/ache/replay/UpdateChecker;->manual:Ljava/lang/Class;
 
-    .line 124
+    .line 132
     :goto_1
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -336,7 +351,7 @@
 
     invoke-static {v4, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 125
+    .line 133
     invoke-static {v1}, Lcom/ache/replay/UpdateChecker;->valid(Landroid/app/Activity;)Z
 
     move-result v2
@@ -349,7 +364,7 @@
 
     if-ne v2, v0, :cond_9
 
-    .line 126
+    .line 134
     if-nez p3, :cond_7
 
     if-eqz p4, :cond_5
@@ -389,7 +404,7 @@
 
     goto :goto_5
 
-    .line 127
+    .line 135
     :cond_7
     iget-object p2, p0, Lcom/ache/replay/UpdateChecker;->dialog:Landroid/app/AlertDialog;
 
@@ -397,7 +412,7 @@
 
     invoke-direct {p0, v1, p3}, Lcom/ache/replay/UpdateChecker;->display(Landroid/app/Activity;Lcom/ache/replay/UpdateChecker$Notice;)V
 
-    .line 128
+    .line 136
     :cond_8
     :goto_5
     if-nez p1, :cond_b
@@ -406,7 +421,7 @@
 
     goto :goto_6
 
-    .line 129
+    .line 137
     :cond_9
     if-eqz p1, :cond_a
 
@@ -422,14 +437,14 @@
 
     if-eqz p2, :cond_a
 
-    .line 130
+    .line 138
     iput-object p3, p0, Lcom/ache/replay/UpdateChecker;->restored:Lcom/ache/replay/UpdateChecker$Notice;
 
     iput-object v0, p0, Lcom/ache/replay/UpdateChecker;->restoreOwner:Ljava/lang/Class;
 
     goto :goto_6
 
-    .line 131
+    .line 139
     :cond_a
     if-nez p1, :cond_b
 
@@ -441,145 +456,168 @@
 
     iput-object p3, p0, Lcom/ache/replay/UpdateChecker;->pending:Lcom/ache/replay/UpdateChecker$Notice;
 
-    .line 132
+    .line 140
     :cond_b
     :goto_6
     invoke-direct {p0}, Lcom/ache/replay/UpdateChecker;->present()V
 
-    .line 133
+    .line 141
     return-void
 .end method
 
 .method private display(Landroid/app/Activity;Lcom/ache/replay/UpdateChecker$Notice;)V
-    .locals 5
+    .locals 6
 
-    .line 147
-    new-instance v0, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v0, p1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    iget-object v1, p2, Lcom/ache/replay/UpdateChecker$Notice;->title:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    .line 175
+    invoke-direct {p0, p1, p2}, Lcom/ache/replay/UpdateChecker;->message(Landroid/app/Activity;Lcom/ache/replay/UpdateChecker$Notice;)Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    iget-object v1, p2, Lcom/ache/replay/UpdateChecker$Notice;->text:Ljava/lang/String;
+    .line 176
+    new-instance v1, Landroid/app/AlertDialog$Builder;
 
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-direct {v1, p1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    move-result-object v0
+    iget-object v2, p2, Lcom/ache/replay/UpdateChecker$Notice;->title:Ljava/lang/String;
 
-    .line 148
-    iget-object v1, p2, Lcom/ache/replay/UpdateChecker$Notice;->url:Ljava/lang/String;
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
-    const/4 v2, 0x0
+    move-result-object v1
 
-    if-nez v1, :cond_0
+    invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
-    const-string v1, "\u77e5\u9053\u4e86"
+    move-result-object v1
 
-    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    .line 177
+    iget-object v2, p2, Lcom/ache/replay/UpdateChecker$Notice;->url:Ljava/lang/String;
+
+    const/4 v3, 0x0
+
+    if-nez v2, :cond_0
+
+    const-string v2, "\u77e5\u9053\u4e86"
+
+    invoke-virtual {v1, v2, v3}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     goto :goto_0
 
-    .line 149
+    .line 178
     :cond_0
-    new-instance v1, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda1;
+    new-instance v2, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda1;
 
-    invoke-direct {v1, p0, p1, p2}, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda1;-><init>(Lcom/ache/replay/UpdateChecker;Landroid/app/Activity;Lcom/ache/replay/UpdateChecker$Notice;)V
+    invoke-direct {v2, p0, p1, p2}, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda1;-><init>(Lcom/ache/replay/UpdateChecker;Landroid/app/Activity;Lcom/ache/replay/UpdateChecker$Notice;)V
 
-    const-string v3, "\u4e0b\u8f7d\u66f4\u65b0"
+    const-string v4, "\u4e0b\u8f7d\u66f4\u65b0"
 
-    invoke-virtual {v0, v3, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v1, v4, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    move-result-object v1
+    move-result-object v2
 
-    new-instance v3, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda2;
+    new-instance v4, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda2;
 
-    invoke-direct {v3, p0, p1}, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda2;-><init>(Lcom/ache/replay/UpdateChecker;Landroid/app/Activity;)V
+    invoke-direct {v4, p0, p1}, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda2;-><init>(Lcom/ache/replay/UpdateChecker;Landroid/app/Activity;)V
 
-    .line 150
-    const-string v4, "\u53d1\u5e03\u9875"
+    .line 179
+    const-string v5, "\u53d1\u5e03\u9875"
 
-    invoke-virtual {v1, v4, v3}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v2, v5, v4}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    move-result-object v1
+    move-result-object v2
 
-    .line 151
-    const-string v3, "\u7a0d\u540e"
+    .line 180
+    const-string v4, "\u7a0d\u540e"
 
-    invoke-virtual {v1, v3, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v2, v4, v3}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    .line 152
+    .line 181
     :goto_0
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
-    move-result-object v0
+    move-result-object v1
 
-    .line 153
-    invoke-virtual {v0, p1}, Landroid/app/AlertDialog;->setOwnerActivity(Landroid/app/Activity;)V
+    .line 182
+    invoke-virtual {v1, p1}, Landroid/app/AlertDialog;->setOwnerActivity(Landroid/app/Activity;)V
 
-    .line 154
+    .line 183
     new-instance p1, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda3;
 
     invoke-direct {p1, p0}, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda3;-><init>(Lcom/ache/replay/UpdateChecker;)V
 
-    invoke-virtual {v0, p1}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
+    invoke-virtual {v1, p1}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 157
-    invoke-virtual {v0}, Landroid/app/AlertDialog;->show()V
+    .line 186
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
-    .line 158
-    iput-object v0, p0, Lcom/ache/replay/UpdateChecker;->dialog:Landroid/app/AlertDialog;
+    .line 187
+    iput-object v1, p0, Lcom/ache/replay/UpdateChecker;->dialog:Landroid/app/AlertDialog;
 
     iput-object p2, p0, Lcom/ache/replay/UpdateChecker;->shown:Lcom/ache/replay/UpdateChecker$Notice;
 
-    .line 159
-    invoke-static {v0}, Lcom/ache/replay/Hos4;->glassify(Landroid/app/AlertDialog;)Landroid/app/AlertDialog;
+    .line 188
+    invoke-static {v1}, Lcom/ache/replay/Hos4;->glassify(Landroid/app/AlertDialog;)Landroid/app/AlertDialog;
 
-    .line 160
-    invoke-virtual {v0}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+    .line 189
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object p1
 
-    .line 161
+    .line 190
     if-eqz p1, :cond_1
 
-    .line 162
+    .line 191
     const/4 p2, 0x2
 
     invoke-virtual {p1, p2}, Landroid/view/Window;->addFlags(I)V
 
-    .line 163
+    .line 192
     const p2, 0x3f3851ec    # 0.72f
 
     invoke-virtual {p1, p2}, Landroid/view/Window;->setDimAmount(F)V
 
-    .line 165
+    .line 194
     :cond_1
     const p1, 0x102000b
 
-    invoke-virtual {v0, p1}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+    invoke-virtual {v1, p1}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
 
     move-result-object p1
 
     check-cast p1, Landroid/widget/TextView;
 
-    .line 166
+    .line 195
     if-eqz p1, :cond_2
 
-    const/16 p2, 0xf1
+    .line 196
+    const/16 p2, 0xf6
 
-    const/16 v0, 0xf6
+    const/16 v1, 0xf1
 
-    invoke-static {v0, p2, v0}, Landroid/graphics/Color;->rgb(III)I
+    invoke-static {p2, v1, p2}, Landroid/graphics/Color;->rgb(III)I
+
+    move-result v2
+
+    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 197
+    instance-of v0, v0, Landroid/text/Spanned;
+
+    if-eqz v0, :cond_2
+
+    .line 198
+    invoke-static {p2, v1, p2}, Landroid/graphics/Color;->rgb(III)I
 
     move-result p2
 
-    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setLinkTextColor(I)V
 
-    .line 167
+    .line 199
+    invoke-static {}, Landroid/text/method/LinkMovementMethod;->getInstance()Landroid/text/method/MovementMethod;
+
+    move-result-object p2
+
+    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setMovementMethod(Landroid/text/method/MovementMethod;)V
+
+    .line 202
     :cond_2
     return-void
 .end method
@@ -592,7 +630,7 @@
         }
     .end annotation
 
-    .line 91
+    .line 99
     if-eqz p0, :cond_0
 
     const-string v0, "announcement.json"
@@ -607,12 +645,12 @@
 
     move-result-object p2
 
-    .line 92
+    .line 100
     const/4 v0, 0x0
 
     if-eqz p0, :cond_3
 
-    .line 93
+    .line 101
     const-string p0, "enabled"
 
     invoke-virtual {p2, p0}, Lorg/json/JSONObject;->getBoolean(Ljava/lang/String;)Z
@@ -623,7 +661,7 @@
 
     return-object v0
 
-    .line 94
+    .line 102
     :cond_1
     const-string p0, "content"
 
@@ -637,7 +675,7 @@
 
     move-result-object p0
 
-    .line 95
+    .line 103
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result p1
@@ -664,7 +702,7 @@
     :goto_1
     return-object v0
 
-    .line 97
+    .line 105
     :cond_3
     const-string p0, "versionName"
 
@@ -678,7 +716,7 @@
 
     move-result-object p0
 
-    .line 98
+    .line 106
     const-string v1, "url"
 
     invoke-virtual {p2, v1}, Lorg/json/JSONObject;->get(Ljava/lang/String;)Ljava/lang/Object;
@@ -695,7 +733,7 @@
 
     check-cast p2, Ljava/lang/String;
 
-    .line 99
+    .line 107
     const-string v2, "https://github.com/YunsVoid/huike/releases/download/"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -704,7 +742,7 @@
 
     if-eqz v3, :cond_5
 
-    .line 100
+    .line 108
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v2
@@ -721,7 +759,7 @@
 
     if-eqz v2, :cond_5
 
-    .line 101
+    .line 109
     invoke-static {p0, p1}, Lcom/ache/replay/UpdateChecker;->newer(Ljava/lang/String;Ljava/lang/String;)Z
 
     move-result p1
@@ -753,7 +791,7 @@
     :cond_4
     return-object v0
 
-    .line 100
+    .line 108
     :cond_5
     new-instance p0, Ljava/io/IOException;
 
@@ -762,10 +800,113 @@
     throw p0
 .end method
 
+.method private message(Landroid/app/Activity;Lcom/ache/replay/UpdateChecker$Notice;)Ljava/lang/CharSequence;
+    .locals 3
+
+    .line 155
+    iget-object v0, p2, Lcom/ache/replay/UpdateChecker$Notice;->text:Ljava/lang/String;
+
+    .line 156
+    iget-object p2, p2, Lcom/ache/replay/UpdateChecker$Notice;->url:Ljava/lang/String;
+
+    const-string v1, "\u5982\u65e0\u6cd5\u4e0b\u8f7d\uff0c\u8bf7\u52a0\u5165\u4ea4\u6d41\u7fa4\u83b7\u53d6\u65b0\u7248\u672c\u3002"
+
+    if-eqz p2, :cond_1
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p2
+
+    if-nez p2, :cond_1
+
+    .line 157
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_0
+
+    move-object v0, v1
+
+    goto :goto_0
+
+    :cond_0
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u5982\u65e0\u6cd5\u4e0b\u8f7d\uff0c\u8bf7\u52a0\u5165\u4ea4\u6d41\u7fa4\u83b7\u53d6\u65b0\u7248\u672c\u3002\n\n"
+
+    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    move-object v0, p2
+
+    .line 159
+    :cond_1
+    :goto_0
+    invoke-virtual {v0, v1}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+
+    move-result p2
+
+    .line 160
+    const/4 v1, -0x1
+
+    if-ne p2, v1, :cond_2
+
+    return-object v0
+
+    .line 161
+    :cond_2
+    const-string v1, "\u52a0\u5165\u4ea4\u6d41\u7fa4"
+
+    invoke-virtual {v0, v1, p2}, Ljava/lang/String;->indexOf(Ljava/lang/String;I)I
+
+    move-result p2
+
+    .line 162
+    new-instance v2, Landroid/text/SpannableString;
+
+    invoke-direct {v2, v0}, Landroid/text/SpannableString;-><init>(Ljava/lang/CharSequence;)V
+
+    .line 163
+    new-instance v0, Lcom/ache/replay/UpdateChecker$1;
+
+    invoke-direct {v0, p0, p1}, Lcom/ache/replay/UpdateChecker$1;-><init>(Lcom/ache/replay/UpdateChecker;Landroid/app/Activity;)V
+
+    .line 171
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result p1
+
+    add-int/2addr p1, p2
+
+    .line 163
+    const/16 v1, 0x21
+
+    invoke-virtual {v2, v0, p2, p1, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
+
+    .line 172
+    return-object v2
+.end method
+
 .method static newer(Ljava/lang/String;Ljava/lang/String;)Z
     .locals 6
 
-    .line 82
+    .line 90
     invoke-static {p0}, Lcom/ache/replay/UpdateChecker;->parts(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p0
@@ -774,7 +915,7 @@
 
     move-result-object p1
 
-    .line 83
+    .line 91
     const/4 v0, 0x0
 
     move v1, v0
@@ -790,7 +931,7 @@
 
     if-ge v1, v2, :cond_4
 
-    .line 84
+    .line 92
     new-instance v2, Ljava/math/BigInteger;
 
     array-length v3, p0
@@ -824,7 +965,7 @@
 
     move-result v2
 
-    .line 85
+    .line 93
     if-eqz v2, :cond_3
 
     if-lez v2, :cond_2
@@ -834,13 +975,13 @@
     :cond_2
     return v0
 
-    .line 83
+    .line 91
     :cond_3
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 87
+    .line 95
     :cond_4
     return v0
 .end method
@@ -848,7 +989,7 @@
 .method private open(Landroid/app/Activity;Ljava/lang/String;)V
     .locals 3
 
-    .line 139
+    .line 147
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -862,7 +1003,7 @@
 
     invoke-static {p1, v0}, Lcom/ache/replay/BrowserDownload;->open(Landroid/app/Activity;Landroid/content/Intent;)V
 
-    .line 140
+    .line 148
     iget-object p2, p0, Lcom/ache/replay/UpdateChecker;->home:Landroid/app/Activity;
 
     if-ne p1, p2, :cond_0
@@ -877,7 +1018,7 @@
     :goto_0
     iput-boolean p2, p0, Lcom/ache/replay/UpdateChecker;->leavingForDownload:Z
 
-    .line 142
+    .line 150
     sget-object p2, Lcom/ache/replay/UpdateChecker;->UI:Landroid/os/Handler;
 
     new-instance v0, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda4;
@@ -890,17 +1031,17 @@
     :try_end_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 144
+    .line 152
     goto :goto_1
 
     :catch_0
     move-exception p2
 
-    const-string p2, "\u65e0\u6cd5\u6253\u5f00\u6d4f\u89c8\u5668"
+    const-string p2, "\u65e0\u6cd5\u6253\u5f00\u6d4f\u89c8\u5668\uff0c\u53ef\u901a\u8fc7\u4ea4\u6d41\u7fa4\u83b7\u53d6\u65b0\u7248\u672c"
 
     invoke-static {p1, p2}, Lcom/ache/replay/UpdateChecker;->toast(Landroid/app/Activity;Ljava/lang/String;)V
 
-    .line 145
+    .line 153
     :goto_1
     return-void
 .end method
@@ -908,7 +1049,7 @@
 .method private static parts(Ljava/lang/String;)[Ljava/lang/String;
     .locals 2
 
-    .line 78
+    .line 86
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -925,7 +1066,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 79
+    .line 87
     const-string v0, "^[vV]"
 
     const-string v1, ""
@@ -942,7 +1083,7 @@
 
     return-object p0
 
-    .line 78
+    .line 86
     :cond_0
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
@@ -954,7 +1095,7 @@
 .method private present()V
     .locals 3
 
-    .line 169
+    .line 204
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->restored:Lcom/ache/replay/UpdateChecker$Notice;
 
     const/4 v1, 0x0
@@ -983,7 +1124,7 @@
 
     if-nez v0, :cond_0
 
-    .line 170
+    .line 205
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->restored:Lcom/ache/replay/UpdateChecker$Notice;
 
     iput-object v1, p0, Lcom/ache/replay/UpdateChecker;->restored:Lcom/ache/replay/UpdateChecker$Notice;
@@ -996,7 +1137,7 @@
 
     goto :goto_0
 
-    .line 171
+    .line 206
     :cond_0
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->pending:Lcom/ache/replay/UpdateChecker$Notice;
 
@@ -1024,7 +1165,7 @@
 
     if-nez v0, :cond_1
 
-    .line 172
+    .line 207
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->pending:Lcom/ache/replay/UpdateChecker$Notice;
 
     iput-object v1, p0, Lcom/ache/replay/UpdateChecker;->pending:Lcom/ache/replay/UpdateChecker$Notice;
@@ -1035,12 +1176,12 @@
 
     goto :goto_1
 
-    .line 171
+    .line 206
     :cond_1
     :goto_0
     nop
 
-    .line 174
+    .line 209
     :goto_1
     return-void
 .end method
@@ -1053,7 +1194,7 @@
         }
     .end annotation
 
-    .line 53
+    .line 61
     const-string v0, "UTF-8"
 
     if-eqz p1, :cond_0
@@ -1084,7 +1225,7 @@
 
     goto :goto_0
 
-    .line 54
+    .line 62
     :cond_0
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -1110,7 +1251,7 @@
 
     move-result-object p0
 
-    .line 55
+    .line 63
     :goto_0
     new-instance v1, Ljava/net/URL;
 
@@ -1148,7 +1289,7 @@
 
     check-cast p0, Ljava/net/HttpURLConnection;
 
-    .line 57
+    .line 65
     const/16 v1, 0x1388
 
     :try_start_0
@@ -1160,24 +1301,24 @@
 
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setUseCaches(Z)V
 
-    .line 58
+    .line 66
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 
-    .line 59
+    .line 67
     const-string v2, "Cache-Control"
 
     const-string v3, "no-cache, no-store"
 
     invoke-virtual {p0, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 60
+    .line 68
     const-string v2, "User-Agent"
 
     const-string v3, "Huike-Android"
 
     invoke-virtual {p0, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 61
+    .line 69
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v2
@@ -1186,7 +1327,7 @@
 
     if-ne v2, v3, :cond_8
 
-    .line 62
+    .line 70
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v2
@@ -1200,13 +1341,13 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_2
 
-    .line 63
+    .line 71
     const/16 v4, 0x1000
 
     :try_start_2
     new-array v4, v4, [B
 
-    .line 64
+    .line 72
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v5
@@ -1215,7 +1356,7 @@
 
     add-long/2addr v5, v7
 
-    .line 65
+    .line 73
     :goto_1
     invoke-virtual {v2, v4}, Ljava/io/InputStream;->read([B)I
 
@@ -1225,7 +1366,7 @@
 
     if-eq v7, v8, :cond_2
 
-    .line 66
+    .line 74
     invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->size()I
 
     move-result v8
@@ -1244,12 +1385,12 @@
 
     if-gtz v8, :cond_1
 
-    .line 67
+    .line 75
     invoke-virtual {v3, v4, v1, v7}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
     goto :goto_1
 
-    .line 66
+    .line 74
     :cond_1
     new-instance p1, Ljava/io/IOException;
 
@@ -1257,7 +1398,7 @@
 
     throw p1
 
-    .line 69
+    .line 77
     :cond_2
     new-instance v4, Lorg/json/JSONObject;
 
@@ -1269,10 +1410,10 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 70
+    .line 78
     if-nez p1, :cond_4
 
-    .line 73
+    .line 81
     :try_start_3
     invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->close()V
     :try_end_3
@@ -1285,14 +1426,14 @@
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_4
 
-    .line 74
+    .line 82
     :cond_3
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 70
+    .line 78
     return-object v4
 
-    .line 71
+    .line 79
     :cond_4
     :try_start_5
     const-string p1, "base64"
@@ -1309,7 +1450,7 @@
 
     if-eqz p1, :cond_6
 
-    .line 72
+    .line 80
     new-instance p1, Lorg/json/JSONObject;
 
     new-instance v5, Ljava/lang/String;
@@ -1330,7 +1471,7 @@
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_0
 
-    .line 73
+    .line 81
     :try_start_6
     invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->close()V
     :try_end_6
@@ -1343,14 +1484,14 @@
     :try_end_7
     .catchall {:try_start_7 .. :try_end_7} :catchall_4
 
-    .line 74
+    .line 82
     :cond_5
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 72
+    .line 80
     return-object p1
 
-    .line 71
+    .line 79
     :cond_6
     :try_start_8
     new-instance p1, Ljava/io/IOException;
@@ -1361,7 +1502,7 @@
     :try_end_8
     .catchall {:try_start_8 .. :try_end_8} :catchall_0
 
-    .line 62
+    .line 70
     :catchall_0
     move-exception p1
 
@@ -1405,7 +1546,7 @@
     :goto_3
     throw p1
 
-    .line 61
+    .line 69
     :cond_8
     new-instance p1, Ljava/io/IOException;
 
@@ -1415,7 +1556,7 @@
     :try_end_c
     .catchall {:try_start_c .. :try_end_c} :catchall_4
 
-    .line 74
+    .line 82
     :catchall_4
     move-exception p1
 
@@ -1427,7 +1568,7 @@
 .method private static register(Landroid/app/Activity;)V
     .locals 1
 
-    .line 176
+    .line 211
     sget-boolean v0, Lcom/ache/replay/UpdateChecker;->registered:Z
 
     if-nez v0, :cond_0
@@ -1444,7 +1585,7 @@
 
     sput-boolean p0, Lcom/ache/replay/UpdateChecker;->registered:Z
 
-    .line 177
+    .line 212
     :cond_0
     return-void
 .end method
@@ -1452,7 +1593,7 @@
 .method private request(ZLjava/lang/String;)V
     .locals 2
 
-    .line 105
+    .line 113
     if-eqz p1, :cond_0
 
     iget-boolean v0, p0, Lcom/ache/replay/UpdateChecker;->reading:Z
@@ -1469,7 +1610,7 @@
     :goto_0
     return-void
 
-    .line 106
+    .line 114
     :cond_1
     const/4 v0, 0x1
 
@@ -1482,7 +1623,7 @@
     :cond_2
     iput-boolean v0, p0, Lcom/ache/replay/UpdateChecker;->fetching:Z
 
-    .line 107
+    .line 115
     :goto_1
     if-eqz p1, :cond_3
 
@@ -1498,7 +1639,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 108
+    .line 116
     sget-object v0, Lcom/ache/replay/UpdateChecker;->IO:Ljava/util/concurrent/ExecutorService;
 
     new-instance v1, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda0;
@@ -1507,14 +1648,14 @@
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 118
+    .line 126
     return-void
 .end method
 
 .method public static showAnnouncement(Landroid/app/Activity;)V
     .locals 2
 
-    .line 196
+    .line 231
     invoke-static {p0}, Lcom/ache/replay/UpdateChecker;->register(Landroid/app/Activity;)V
 
     sget-object v0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
@@ -1529,7 +1670,7 @@
 
     iput-object p0, v0, Lcom/ache/replay/UpdateChecker;->announcement:Ljava/lang/Class;
 
-    .line 197
+    .line 232
     sget-object p0, Lcom/ache/replay/UpdateChecker;->INSTANCE:Lcom/ache/replay/UpdateChecker;
 
     const/4 v0, 0x1
@@ -1538,14 +1679,14 @@
 
     invoke-direct {p0, v0, v1}, Lcom/ache/replay/UpdateChecker;->request(ZLjava/lang/String;)V
 
-    .line 198
+    .line 233
     return-void
 .end method
 
 .method private static toast(Landroid/app/Activity;Ljava/lang/String;)V
     .locals 1
 
-    .line 136
+    .line 144
     const/4 v0, 0x0
 
     invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -1560,7 +1701,7 @@
 .method private static valid(Landroid/app/Activity;)Z
     .locals 1
 
-    .line 135
+    .line 143
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
@@ -1591,7 +1732,7 @@
 .method synthetic lambda$display$4$com-ache-replay-UpdateChecker(Landroid/app/Activity;Lcom/ache/replay/UpdateChecker$Notice;Landroid/content/DialogInterface;I)V
     .locals 0
 
-    .line 149
+    .line 178
     iget-object p2, p2, Lcom/ache/replay/UpdateChecker$Notice;->url:Ljava/lang/String;
 
     invoke-direct {p0, p1, p2}, Lcom/ache/replay/UpdateChecker;->open(Landroid/app/Activity;Ljava/lang/String;)V
@@ -1602,7 +1743,7 @@
 .method synthetic lambda$display$5$com-ache-replay-UpdateChecker(Landroid/app/Activity;Landroid/content/DialogInterface;I)V
     .locals 0
 
-    .line 150
+    .line 179
     const-string p2, "https://github.com/YunsVoid/huike/releases/latest"
 
     invoke-direct {p0, p1, p2}, Lcom/ache/replay/UpdateChecker;->open(Landroid/app/Activity;Ljava/lang/String;)V
@@ -1613,7 +1754,7 @@
 .method synthetic lambda$display$6$com-ache-replay-UpdateChecker(Landroid/content/DialogInterface;)V
     .locals 1
 
-    .line 155
+    .line 184
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->dialog:Landroid/app/AlertDialog;
 
     if-ne v0, p1, :cond_0
@@ -1626,7 +1767,7 @@
 
     invoke-direct {p0}, Lcom/ache/replay/UpdateChecker;->present()V
 
-    .line 156
+    .line 185
     :cond_0
     return-void
 .end method
@@ -1634,7 +1775,7 @@
 .method synthetic lambda$open$3$com-ache-replay-UpdateChecker(Landroid/app/Activity;)V
     .locals 1
 
-    .line 142
+    .line 150
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->resumed:Landroid/app/Activity;
 
     if-ne v0, p1, :cond_0
@@ -1650,7 +1791,7 @@
 .method synthetic lambda$request$0$com-ache-replay-UpdateChecker(ZLjava/lang/String;Lcom/ache/replay/UpdateChecker$Notice;)V
     .locals 1
 
-    .line 112
+    .line 120
     const/4 v0, 0x0
 
     invoke-direct {p0, p1, p2, p3, v0}, Lcom/ache/replay/UpdateChecker;->complete(ZLjava/lang/String;Lcom/ache/replay/UpdateChecker$Notice;Z)V
@@ -1661,7 +1802,7 @@
 .method synthetic lambda$request$1$com-ache-replay-UpdateChecker(ZLjava/lang/String;)V
     .locals 2
 
-    .line 116
+    .line 124
     const/4 v0, 0x0
 
     const/4 v1, 0x1
@@ -1674,7 +1815,7 @@
 .method synthetic lambda$request$2$com-ache-replay-UpdateChecker(ZLjava/lang/String;)V
     .locals 6
 
-    .line 109
+    .line 117
     const/4 v0, 0x2
 
     new-array v1, v0, [Z
@@ -1688,13 +1829,13 @@
 
     aget-boolean v3, v1, v2
 
-    .line 111
+    .line 119
     :try_start_0
     invoke-static {p1, p2, v3}, Lcom/ache/replay/UpdateChecker;->fetch(ZLjava/lang/String;Z)Lcom/ache/replay/UpdateChecker$Notice;
 
     move-result-object v3
 
-    .line 112
+    .line 120
     sget-object v4, Lcom/ache/replay/UpdateChecker;->UI:Landroid/os/Handler;
 
     new-instance v5, Lcom/ache/replay/UpdateChecker$$ExternalSyntheticLambda5;
@@ -1705,19 +1846,19 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 113
+    .line 121
     return-void
 
-    .line 114
+    .line 122
     :catch_0
     move-exception v3
 
-    .line 109
+    .line 117
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 116
+    .line 124
     :cond_0
     sget-object v0, Lcom/ache/replay/UpdateChecker;->UI:Landroid/os/Handler;
 
@@ -1727,7 +1868,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 117
+    .line 125
     return-void
 
     nop
@@ -1742,14 +1883,14 @@
 .method public onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V
     .locals 0
 
-    .line 224
+    .line 259
     return-void
 .end method
 
 .method public onActivityDestroyed(Landroid/app/Activity;)V
     .locals 3
 
-    .line 211
+    .line 246
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->dialog:Landroid/app/AlertDialog;
 
     const/4 v1, 0x0
@@ -1764,7 +1905,7 @@
 
     if-ne v0, p1, :cond_1
 
-    .line 212
+    .line 247
     invoke-virtual {p1}, Landroid/app/Activity;->isChangingConfigurations()Z
 
     move-result v0
@@ -1779,7 +1920,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 213
+    .line 248
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->shown:Lcom/ache/replay/UpdateChecker$Notice;
 
     iput-object v0, p0, Lcom/ache/replay/UpdateChecker;->restored:Lcom/ache/replay/UpdateChecker$Notice;
@@ -1790,7 +1931,7 @@
 
     iput-object v0, p0, Lcom/ache/replay/UpdateChecker;->restoreOwner:Ljava/lang/Class;
 
-    .line 215
+    .line 250
     :cond_0
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->dialog:Landroid/app/AlertDialog;
 
@@ -1800,7 +1941,7 @@
 
     invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
 
-    .line 217
+    .line 252
     :cond_1
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->home:Landroid/app/Activity;
 
@@ -1820,7 +1961,7 @@
 
     iput-object v1, p0, Lcom/ache/replay/UpdateChecker;->pending:Lcom/ache/replay/UpdateChecker$Notice;
 
-    .line 218
+    .line 253
     :cond_2
     invoke-virtual {p1}, Landroid/app/Activity;->isChangingConfigurations()Z
 
@@ -1828,7 +1969,7 @@
 
     if-nez v0, :cond_5
 
-    .line 219
+    .line 254
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->manual:Ljava/lang/Class;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -1839,7 +1980,7 @@
 
     iput-object v1, p0, Lcom/ache/replay/UpdateChecker;->manual:Ljava/lang/Class;
 
-    .line 220
+    .line 255
     :cond_3
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->announcement:Ljava/lang/Class;
 
@@ -1851,7 +1992,7 @@
 
     iput-object v1, p0, Lcom/ache/replay/UpdateChecker;->announcement:Ljava/lang/Class;
 
-    .line 221
+    .line 256
     :cond_4
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->restoreOwner:Ljava/lang/Class;
 
@@ -1865,7 +2006,7 @@
 
     iput-object v1, p0, Lcom/ache/replay/UpdateChecker;->restoreOwner:Ljava/lang/Class;
 
-    .line 223
+    .line 258
     :cond_5
     return-void
 .end method
@@ -1873,7 +2014,7 @@
 .method public onActivityPaused(Landroid/app/Activity;)V
     .locals 1
 
-    .line 204
+    .line 239
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->resumed:Landroid/app/Activity;
 
     if-ne v0, p1, :cond_0
@@ -1889,42 +2030,42 @@
 .method public onActivityResumed(Landroid/app/Activity;)V
     .locals 1
 
-    .line 200
+    .line 235
     iput-object p1, p0, Lcom/ache/replay/UpdateChecker;->resumed:Landroid/app/Activity;
 
-    .line 201
+    .line 236
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->home:Landroid/app/Activity;
 
     if-ne p1, v0, :cond_0
 
     invoke-static {p1}, Lcom/ache/replay/UpdateChecker;->checkOnLaunch(Landroid/app/Activity;)V
 
-    .line 202
+    .line 237
     :cond_0
     invoke-direct {p0}, Lcom/ache/replay/UpdateChecker;->present()V
 
-    .line 203
+    .line 238
     return-void
 .end method
 
 .method public onActivitySaveInstanceState(Landroid/app/Activity;Landroid/os/Bundle;)V
     .locals 0
 
-    .line 226
+    .line 261
     return-void
 .end method
 
 .method public onActivityStarted(Landroid/app/Activity;)V
     .locals 0
 
-    .line 225
+    .line 260
     return-void
 .end method
 
 .method public onActivityStopped(Landroid/app/Activity;)V
     .locals 1
 
-    .line 206
+    .line 241
     iget-object v0, p0, Lcom/ache/replay/UpdateChecker;->home:Landroid/app/Activity;
 
     if-ne p1, v0, :cond_0
@@ -1947,7 +2088,7 @@
 
     if-nez p1, :cond_0
 
-    .line 207
+    .line 242
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/ache/replay/UpdateChecker;->checked:Z
@@ -1956,7 +2097,7 @@
 
     iput-object p1, p0, Lcom/ache/replay/UpdateChecker;->pending:Lcom/ache/replay/UpdateChecker$Notice;
 
-    .line 209
+    .line 244
     :cond_0
     return-void
 .end method

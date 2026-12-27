@@ -533,35 +533,6 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V
 
-    .line 29
-    invoke-virtual {v2}, Landroid/view/WindowMetrics;->getWindowInsets()Landroid/view/WindowInsets;
-
-    move-result-object v2
-
-    invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
-
-    move-result v5
-
-    invoke-static {}, Landroid/view/WindowInsets$Type;->displayCutout()I
-
-    move-result v9
-
-    or-int/2addr v5, v9
-
-    invoke-virtual {v2, v5}, Landroid/view/WindowInsets;->getInsetsIgnoringVisibility(I)Landroid/graphics/Insets;
-
-    move-result-object v2
-
-    .line 30
-    iget v5, v2, Landroid/graphics/Insets;->left:I
-
-    iget v9, v2, Landroid/graphics/Insets;->top:I
-
-    iget v10, v2, Landroid/graphics/Insets;->right:I
-
-    iget v2, v2, Landroid/graphics/Insets;->bottom:I
-
-    .line 31
     goto :goto_0
 
     .line 32
@@ -582,95 +553,6 @@
 
     invoke-virtual {v4, v8, v8, v2, v5}, Landroid/graphics/Rect;->set(IIII)V
 
-    .line 33
-    invoke-virtual {v1}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_3
-
-    invoke-virtual {v2}, Landroid/view/WindowInsets;->getStableInsetLeft()I
-
-    move-result v5
-
-    invoke-virtual {v2}, Landroid/view/WindowInsets;->getStableInsetTop()I
-
-    move-result v9
-
-    invoke-virtual {v2}, Landroid/view/WindowInsets;->getStableInsetRight()I
-
-    move-result v10
-
-    invoke-virtual {v2}, Landroid/view/WindowInsets;->getStableInsetBottom()I
-
-    move-result v11
-
-    .line 34
-    sget v12, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    if-lt v12, v6, :cond_2
-
-    invoke-virtual {v2}, Landroid/view/WindowInsets;->getDisplayCutout()Landroid/view/DisplayCutout;
-
-    move-result-object v12
-
-    if-eqz v12, :cond_2
-
-    invoke-virtual {v2}, Landroid/view/WindowInsets;->getDisplayCutout()Landroid/view/DisplayCutout;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Landroid/view/DisplayCutout;->getSafeInsetLeft()I
-
-    move-result v12
-
-    invoke-static {v5, v12}, Ljava/lang/Math;->max(II)I
-
-    move-result v5
-
-    invoke-virtual {v2}, Landroid/view/DisplayCutout;->getSafeInsetTop()I
-
-    move-result v12
-
-    invoke-static {v9, v12}, Ljava/lang/Math;->max(II)I
-
-    move-result v9
-
-    invoke-virtual {v2}, Landroid/view/DisplayCutout;->getSafeInsetRight()I
-
-    move-result v12
-
-    invoke-static {v10, v12}, Ljava/lang/Math;->max(II)I
-
-    move-result v10
-
-    invoke-virtual {v2}, Landroid/view/DisplayCutout;->getSafeInsetBottom()I
-
-    move-result v2
-
-    invoke-static {v11, v2}, Ljava/lang/Math;->max(II)I
-
-    move-result v2
-
-    goto :goto_0
-
-    .line 36
-    :cond_2
-    move v2, v11
-
-    goto :goto_0
-
-    .line 33
-    :cond_3
-    move v2, v8
-
-    move v5, v2
-
-    move v9, v5
-
-    move v10, v9
-
-    .line 36
     :goto_0
     iget v11, v4, Landroid/graphics/Rect;->left:I
 
@@ -759,19 +641,19 @@
 
     iget v1, v4, Landroid/graphics/Rect;->left:I
 
-    add-int v14, v1, v5
+    move v14, v1
 
     iget v1, v4, Landroid/graphics/Rect;->top:I
 
-    add-int v15, v1, v9
+    move v15, v1
 
     iget v1, v4, Landroid/graphics/Rect;->right:I
 
-    sub-int v16, v1, v10
+    move/from16 v16, v1
 
     iget v1, v4, Landroid/graphics/Rect;->bottom:I
 
-    sub-int v17, v1, v2
+    move/from16 v17, v1
 
     iget v1, v0, Lcom/ache/replay/WindowBoundary;->size:I
 

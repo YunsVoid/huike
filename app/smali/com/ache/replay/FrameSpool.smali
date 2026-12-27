@@ -585,7 +585,7 @@
 
 
 # virtual methods
-.method append([BJZZ)Z
+.method append([BJZZI)Z
     .locals 15
 
     .line 133
@@ -601,7 +601,7 @@
 
     if-eqz v0, :cond_3
 
-    array-length v2, v0
+    move/from16 v2, p6
 
     if-nez v2, :cond_0
 
@@ -653,7 +653,7 @@
 
     iget-wide v4, v4, Lcom/ache/replay/FrameSpool$Seg;->size:J
 
-    array-length v6, v0
+    move/from16 v6, p6
 
     int-to-long v6, v6
 
@@ -691,10 +691,12 @@
     .line 146
     iget-object v5, v1, Lcom/ache/replay/FrameSpool;->activeOut:Ljava/io/RandomAccessFile;
 
-    invoke-virtual {v5, v0}, Ljava/io/RandomAccessFile;->write([B)V
+    const/4 v6, 0x0
+    move/from16 v9, p6
+    invoke-virtual {v5, v0, v6, v9}, Ljava/io/RandomAccessFile;->write([BII)V
 
     .line 147
-    array-length v5, v0
+    move/from16 v5, p6
 
     int-to-long v5, v5
 
@@ -716,7 +718,7 @@
 
     iget v6, v1, Lcom/ache/replay/FrameSpool;->activeSegId:I
 
-    array-length v9, v0
+    move/from16 v9, p6
 
     move-object v5, v14
 
@@ -733,7 +735,7 @@
     .line 150
     iget-wide v4, v1, Lcom/ache/replay/FrameSpool;->totalBytes:J
 
-    array-length v0, v0
+    move/from16 v0, p6
 
     int-to-long v6, v0
 

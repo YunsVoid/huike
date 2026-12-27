@@ -9,8 +9,13 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
 import android.util.Base64;
 import android.util.Log;
+import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.TextView;
@@ -30,6 +35,9 @@ import java.util.concurrent.Executors;
 public final class UpdateChecker implements Application.ActivityLifecycleCallbacks {
     private static final String REPO = "YunsVoid/huike";
     private static final String RELEASES = "https://github.com/" + REPO + "/releases";
+    private static final String GROUP_URL = "https://qm.qq.com/q/uchzisa2iI";
+    private static final String JOIN_GROUP = "加入交流群";
+    private static final String DOWNLOAD_HELP = "如无法下载，请加入交流群获取新版本。";
     private static final Handler UI = new Handler(Looper.getMainLooper());
     private static final ExecutorService IO = Executors.newFixedThreadPool(2);
     private static final UpdateChecker INSTANCE = new UpdateChecker();
@@ -141,10 +149,31 @@ public final class UpdateChecker implements Application.ActivityLifecycleCallbac
             // A missing browser leaves the same activity resumed.
             UI.postDelayed(() -> { if (resumed==a) leavingForDownload=false; }, 1000);
         }
-        catch (RuntimeException e) { toast(a, "无法打开浏览器"); }
+        catch (RuntimeException e) { toast(a, "无法打开浏览器，可通过交流群获取新版本"); }
+    }
+    private CharSequence message(Activity a, Notice n) {
+        String text = n.text;
+        if (n.url != null && !text.contains(DOWNLOAD_HELP)) {
+            text = text.trim().isEmpty() ? DOWNLOAD_HELP : DOWNLOAD_HELP + "\n\n" + text;
+        }
+        int help = text.indexOf(DOWNLOAD_HELP);
+        if (help == -1) return text;
+        int start = text.indexOf(JOIN_GROUP, help);
+        SpannableString message = new SpannableString(text);
+        message.setSpan(new ClickableSpan() {
+            @Override public void onClick(View view) {
+                try {
+                    a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(GROUP_URL)));
+                } catch (RuntimeException e) {
+                    toast(a, "无法打开交流群，请检查 QQ 或浏览器是否可用");
+                }
+            }
+        }, start, start + JOIN_GROUP.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return message;
     }
     private void display(Activity a, Notice n) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(a).setTitle(n.title).setMessage(n.text);
+        CharSequence body = message(a, n);
+        AlertDialog.Builder builder = new AlertDialog.Builder(a).setTitle(n.title).setMessage(body);
         if (n.url == null) builder.setPositiveButton("知道了", null);
         else builder.setPositiveButton("下载更新", (d,i)->open(a,n.url))
                     .setNeutralButton("发布页", (d,i)->open(a, RELEASES + "/latest"))
@@ -163,7 +192,13 @@ public final class UpdateChecker implements Application.ActivityLifecycleCallbac
             window.setDimAmount(0.72f);
         }
         TextView message=d.findViewById(android.R.id.message);
-        if (message!=null) message.setTextColor(Color.rgb(246,241,246));
+        if (message!=null) {
+            message.setTextColor(Color.rgb(246,241,246));
+            if (body instanceof Spanned) {
+                message.setLinkTextColor(Color.rgb(246,241,246));
+                message.setMovementMethod(LinkMovementMethod.getInstance());
+            }
+        }
     }
     private void present() {
         if (restored!=null && valid(resumed) && resumed.getClass()==restoreOwner && dialog==null) {

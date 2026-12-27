@@ -42,19 +42,8 @@
 .method public onClick(Landroid/view/View;)V
     .locals 5
     iget-object v0, p0, Lcom/ache/replay/LogEntryRow;->activity:Lcom/ache/replay/SettingsActivity;
-    new-instance v1, Landroid/widget/ScrollView;
-    invoke-direct {v1, v0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
     invoke-virtual {v0}, Lcom/ache/replay/SettingsActivity;->buildLogList()Landroid/view/View;
-    move-result-object v2
-    invoke-virtual {v1, v2}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
-    new-instance v2, Landroid/app/AlertDialog$Builder;
-    invoke-direct {v2, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-    const-string v3, "错误报告 · 近 7 天"
-    invoke-virtual {v2, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-    invoke-virtual {v2, v1}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
-    const-string v3, "关闭"
-    const/4 v4, 0x0
-    invoke-virtual {v2, v3, v4}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-    invoke-virtual {v2}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    move-result-object v1
+    invoke-static {v0, v1}, Lcom/ache/replay/LogDialogs;->reports(Landroid/app/Activity;Landroid/view/View;)V
     return-void
 .end method
